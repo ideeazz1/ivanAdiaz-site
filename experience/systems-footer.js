@@ -4,6 +4,7 @@
 (function () {
   var SYSTEMS = [
     ['Database 2.0', 'One household record. Every relationship connected.', '/experience/database-2/', 'database-2'],
+    ['Client Intelligence Room', 'Bring the question. Leave with the next move.', '/experience/client-intelligence-room/', 'client-intelligence-room'],
     ['Audit & Security', 'Nothing counts as done until the evidence says so.', '/experience/audit-security/', 'audit-security'],
     ['Dream', 'Every lesson captured. Every night, a little wiser.', '/experience/dream/', 'dream'],
     ['The Org Chart', 'Every role has a job description.', '/experience/org-chart/', 'org-chart'],
