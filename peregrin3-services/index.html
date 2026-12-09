@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5HBT4J94');</script>
+<!-- End Google Tag Manager -->
+<script defer src="/config/plausible.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peregrin3 Services | Ivan A Diaz</title>
+<meta name="description" content="Government bids, bilingual tax prep, database and workflow builds, lead data enrichment and commercial lending for business owners, from Ivan Diaz and Peregrin3.">
+<link rel="canonical" href="https://ivanadiaz.com/peregrin3-services/">
+<meta property="og:title" content="Peregrin3 Services | Ivan A Diaz">
+<meta property="og:description" content="One owner. Five ways I can help: bids, taxes, systems, data and lending.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ivanadiaz.com/peregrin3-services/">
+<meta property="og:image" content="https://ivanadiaz.com/preview-card.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F4F2EA">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/preview-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/config/site-top-bar.css">
+<link rel="stylesheet" href="/config/site-top-bar-mobile.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #343A40;
+    --soft: #6e6e73;
+    --navy: #0A3F86;
+    --display: Outfit, Inter, system-ui, sans-serif;
+    --card: rgba(255, 255, 255, 0.9);
+    --line: rgba(52, 58, 64, 0.12);
+    --radius: 8px;
+  }
+  body {
+    font-family: var(--display);
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 24px 16px;
+    position: relative;
+    overflow-x: hidden;
+    color: var(--ink);
+    background-color: #F4F2EA;
+    background-image:
+      radial-gradient(ellipse 105% 72% at 18% 4%, rgba(255, 255, 255, 0.78) 0%, transparent 58%),
+      radial-gradient(ellipse 92% 66% at 84% 16%, rgba(229, 226, 215, 0.55) 0%, transparent 54%),
+      linear-gradient(165deg, #F8F7F2 0%, #F2F0E8 46%, #F6F5F0 100%);
+    background-attachment: fixed;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: -20%;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 20% 28%, rgba(218, 214, 201, 0.24) 0%, transparent 44%),
+      radial-gradient(circle at 78% 22%, rgba(245, 241, 229, 0.30) 0%, transparent 40%),
+      radial-gradient(circle at 55% 80%, rgba(224, 220, 207, 0.20) 0%, transparent 42%);
+    filter: blur(48px);
+    animation: ambientDrift 42s ease-in-out infinite alternate;
+  }
+  @keyframes ambientDrift {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(2.5%, -1.5%) scale(1.04); }
+  }
+
+  .page {
+    position: relative;
+    z-index: 2;
+    width: min(1080px, calc(100% - 8px));
+    margin: 28px auto 0;
+    flex: 1;
+  }
+  .intro { text-align: center; max-width: 640px; margin: 0 auto 32px; }
+  .intro .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--navy);
+  }
+  .intro h1 {
+    font-size: 44px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.08;
+    margin-top: 10px;
+  }
+  .intro p.lede { font-size: 17px; font-weight: 500; opacity: 0.66; margin-top: 12px; line-height: 1.45; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 28px rgba(70, 76, 68, 0.07), 0 1px 3px rgba(52, 58, 64, 0.05);
+    overflow: hidden;
+    isolation: isolate;
+    --blob-x: 50%;
+    --blob-y: 50%;
+    transition: box-shadow 0.22s ease, transform 0.22s ease, --blob-x 0.3s ease-out, --blob-y 0.3s ease-out;
+  }
+  .tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    background-image:
+      linear-gradient(165deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.12) 55%, rgba(240, 245, 255, 0.08) 100%),
+      radial-gradient(circle at var(--blob-x, 50%) var(--blob-y, 50%), rgba(255, 255, 255, 0.85) 0%, rgba(170, 200, 255, 0.55) 14%, rgba(0, 102, 180, 0.32) 30%, rgba(0, 66, 136, 0.12) 48%, transparent 62%),
+      radial-gradient(circle at 78% 22%, rgba(11, 195, 65, 0.2) 0%, transparent 52%),
+      radial-gradient(circle at 18% 78%, rgba(100, 160, 255, 0.38) 0%, transparent 55%);
+    background-size: 100% 100%, 100% 100%, 175% 175%, 165% 165%;
+    background-repeat: no-repeat;
+  }
+  .tile:hover { box-shadow: 0 16px 36px rgba(70, 76, 68, 0.12); transform: translateY(-2px); }
+  .tile:hover::before { opacity: 1; }
+  .tile__thumb {
+    position: relative;
+    z-index: 1;
+    aspect-ratio: 16 / 10;
+    border-bottom: 1px solid var(--line);
+    background: #EEF3FA;
+  }
+  .tile__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile__num {
+    position: absolute;
+    top: 12px; left: 12px;
+    min-width: 30px; height: 30px;
+    padding: 0 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 8px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 14px; font-weight: 700;
+  }
+  .tile__body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 22px 22px;
+    flex: 1;
+  }
+  .kicker {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; opacity: 0.45;
+  }
+  .tile h2 { font-size: 23px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.18; }
+  .tile p.line { font-size: 15px; font-weight: 500; opacity: 0.7; line-height: 1.45; }
+  .tile__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 12px; }
+  .cta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .cta-pill::after {
+    content: "";
+    width: 6px; height: 6px;
+    border-top: 1.5px solid #adb5bd;
+    border-right: 1.5px solid #adb5bd;
+    transform: rotate(45deg);
+  }
+  .cta-pill:hover { border-color: rgba(10, 63, 134, 0.35); }
+  .cta-pill.is-primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .cta-pill.is-primary::after { border-color: rgba(255, 255, 255, 0.8); }
+  .cta-pill.is-primary:hover { background: #082F66; }
+  .cta-pill:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+  .closer {
+    margin: 36px auto 0;
+    max-width: 640px;
+    text-align: center;
+  }
+  .closer p { font-size: 20px; font-weight: 600; line-height: 1.4; }
+  .closer p strong { color: var(--navy); font-weight: 700; }
+  .closer .cta-pill { margin-top: 14px; font-size: 14px; padding: 10px 18px; }
+  .closer p.addr { margin-top: 10px; font-size: 14px; font-weight: 500; opacity: 0.6; }
+
+  footer {
+    position: relative;
+    z-index: 2;
+    margin-top: 36px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--ink);
+    opacity: 0.42;
+    letter-spacing: 0.05em;
+    line-height: 1.7;
+  }
+  footer a { color: inherit; text-decoration: none; }
+
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    body { padding: 0 12px 24px; }
+    .page { width: 100%; margin-top: 20px; }
+    .intro { margin-bottom: 22px; }
+    .intro h1 { font-size: 34px; }
+    .intro p.lede { font-size: 16px; }
+    .grid { grid-template-columns: 1fr; gap: 16px; }
+    .tile h2 { font-size: 21px; }
+    .closer p { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body::before { animation: none; }
+    .tile, .tile::before { transition: none; }
+    .tile:hover { transform: none; }
+  }
+</style>
+<script defer src="/config/site-top-bar.js"></script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5HBT4J94" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) -->
+<header class="top-bar" data-page-nav aria-label="Site header">
+  <nav class="top-bar__pill" aria-label="Main navigation">
+    <a class="top-bar__brand" href="/">
+      <img class="top-bar__mark" src="/id-logo.png" width="44" height="44" alt="">
+      <span>Ivan A Diaz</span>
+    </a>
+    <button class="top-bar__menu-toggle" type="button" aria-expanded="false" aria-controls="top-bar-nav" aria-label="Open menu">
+      <span class="top-bar__menu-icon" aria-hidden="true"></span>
+    </button>
+    <ul class="top-bar__links" id="top-bar-nav">
+      <li><a href="/">Home</a></li>
+      <li><a href="/mortgage/">Mortgage</a></li>
+      <li><a href="/peregrin3-services/" aria-current="page">Services</a></li>
+      <li><a href="/experience/">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="page" id="main">
+  <header class="intro">
+    <p class="eyebrow">Peregrin3 · For business owners</p>
+    <h1>One owner.<br>Five ways I can help.</h1>
+    <p class="lede">Bids, taxes, systems, data and lending, from the same person who knows your business and your numbers.</p>
+  </header>
+
+  <section class="grid" aria-label="Services">
+    <article class="tile" id="bids">
+      <div class="tile__thumb"><img src="/peregrin3-services/thumbs/gov-bids.svg" alt="" width="640" height="400" loading="lazy"><span class="tile__num" aria-hidden="true">1</span></div>
+      <div class="tile__body">
+        <p class="kicker">Government bids</p>
+        <h2>Win city and state work</h2>
+        <p class="line">I find city and state contracts that fit your crew and help you put the bid together.</p>
+        <div class="tile__actions">
+          <a class="cta-pill is-primary" href="/peregrin3/government-bids/">Learn more</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="tile" id="taxes">
+      <div class="tile__thumb"><img src="/peregrin3-services/thumbs/nido-taxes.svg" alt="" width="640" height="400" loading="lazy"><span class="tile__num" aria-hidden="true">2</span></div>
+      <div class="tile__body">
+        <p class="kicker">Nido Taxes by Peregrin3</p>
+        <h2>Tax prep, en inglés o español</h2>
+        <p class="line">Returns for families and business owners that show your real income. Hablamos español.</p>
+        <div class="tile__actions">
+          <a class="cta-pill is-primary" href="/peregrin3/nido-taxes/">Learn more</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="tile" id="database">
+      <div class="tile__thumb"><img src="/peregrin3-services/thumbs/database-workflow.svg" alt="" width="640" height="400" loading="lazy"><span class="tile__num" aria-hidden="true">3</span></div>
+      <div class="tile__body">
+        <p class="kicker">Database and workflow</p>
+        <h2>One system you control</h2>
+        <p class="line">Your tools, clients and follow-ups in one database, with the busywork automated.</p>
+        <div class="tile__actions">
+          <a class="cta-pill is-primary" href="/peregrin3/database-workflow/">Learn more</a>
+          <a class="cta-pill" href="/experience/database-2/">See an example</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="tile" id="data">
+      <div class="tile__thumb"><img src="/peregrin3-services/thumbs/data-enrichment.svg" alt="" width="640" height="400" loading="lazy"><span class="tile__num" aria-hidden="true">4</span></div>
+      <div class="tile__body">
+        <p class="kicker">Data enrichment</p>
+        <h2>Know your leads before you call</h2>
+        <p class="line">I fill in the gaps on your lead list so your team calls the right people with the right context.</p>
+        <div class="tile__actions">
+          <a class="cta-pill is-primary" href="/peregrin3/data-enrichment/">Learn more</a>
+          <a class="cta-pill" href="/experience/lead-generation/">See an example</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="tile" id="lending">
+      <div class="tile__thumb"><img src="/peregrin3-services/thumbs/commercial-lending.svg" alt="" width="640" height="400" loading="lazy"><span class="tile__num" aria-hidden="true">5</span></div>
+      <div class="tile__body">
+        <p class="kicker">Commercial lending</p>
+        <h2>Financing to grow</h2>
+        <p class="line">Financing for equipment, builds and rentals, from a loan officer who works with business owners every day.</p>
+        <div class="tile__actions">
+          <a class="cta-pill is-primary" href="/peregrin3/commercial-lending/">Learn more</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="tile" id="jobswoop">
+      <div class="tile__thumb"><img src="/peregrin3-services/thumbs/jobswoop.webp" alt="JobSwoop home page" width="960" height="600" loading="lazy"><span class="tile__num" aria-hidden="true">+</span></div>
+      <div class="tile__body">
+        <p class="kicker">Also from Peregrin3</p>
+        <h2>JobSwoop</h2>
+        <p class="line">Spot it. Swoop in. Get hired. Your next move starts with someone in your corner.</p>
+        <div class="tile__actions">
+          <a class="cta-pill is-primary" href="https://peregrin3.com/jobswoop/">Open JobSwoop</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="closer" id="contact">
+    <p>Message me and <strong>I'll tell you which one fits, or that none do.</strong></p>
+    <a class="cta-pill is-primary" href="mailto:ivan@ivanadiaz.com?subject=Peregrin3%20services">Email Ivan</a>
+    <p class="addr">ivan@ivanadiaz.com</p>
+  </section>
+</main>
+
+<footer>Peregrin3 · ivanadiaz.com/peregrin3-services<br><a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/501968" target="_blank" rel="noopener noreferrer">Ivan Diaz, NMLS #501968</a></footer>
+
+<script>
+  document.querySelectorAll('.tile').forEach(function (el) {
+    el.addEventListener('mousemove', function (e) {
+      var rect = el.getBoundingClientRect();
+      el.style.setProperty('--blob-x', ((e.clientX - rect.left) / rect.width) * 100 + '%');
+      el.style.setProperty('--blob-y', ((e.clientY - rect.top) / rect.height) * 100 + '%');
+    });
+    el.addEventListener('mouseleave', function () {
+      el.style.setProperty('--blob-x', '50%');
+      el.style.setProperty('--blob-y', '50%');
+    });
+  });
+</script>
+</body>
+</html>
