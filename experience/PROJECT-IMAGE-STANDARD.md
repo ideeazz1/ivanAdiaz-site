@@ -58,3 +58,7 @@ Supersedes the 2026-10-24 "no animation" scope and the one-image-at-a-time rollo
 - The previous images stay in `experience/projects/` for rollback: revert the `experience/index.html` card markup and the `project-motion.js` script tag.
 - Known gap: at 390px the titles are legible but card-level body text is small, as it was in the previous images. A phone-specific layout would be a separate owner decision.
 - Status until Ivan reviews the deployed page in his browser: IMPLEMENTED — OWNER VISUAL REVIEW PENDING.
+
+## Client Intelligence Room — owner direction 2026-12-09
+
+Ivan approved the Client Intelligence Room card and asked for it at the top, directly under Database 2.0 ("I really like this one so put it at the top under database2.0"). Current order: Database 2.0, Client Intelligence Room, Audit & Security, Dream, The Org Chart, Registry / Console, Mortgage Intelligence Core, Daily Follow Up / EOD, Lead Generation & Enrichment. The shared footer (`systems-footer.js`) follows the same order.

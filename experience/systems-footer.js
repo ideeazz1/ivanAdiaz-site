@@ -4,14 +4,14 @@
 (function () {
   var SYSTEMS = [
     ['Database 2.0', 'One household record. Every relationship connected.', '/experience/database-2/', 'database-2'],
+    ['Client Intelligence Room', 'Bring the question. Leave with the next move.', '/experience/client-intelligence-room/', 'client-intelligence-room'],
     ['Audit & Security', 'Nothing counts as done until the evidence says so.', '/experience/audit-security/', 'audit-security'],
     ['Dream', 'Every lesson captured. Every night, a little wiser.', '/experience/dream/', 'dream'],
     ['The Org Chart', 'Every role has a job description.', '/experience/org-chart/', 'org-chart'],
     ['Registry & Console', 'Every automation reports back with a receipt.', '/console-os/', 'registry-console'],
     ['Mortgage Intelligence Core', 'Years of email, read before 7 AM.', '/experience/mortgage-intelligence/', 'mortgage-intelligence'],
     ['Daily Follow Up & EOD', 'Right people. Right time. Complete the loop.', '/experience/daily-follow-up-eod/', 'daily-followup-eod'],
-    ['Lead Generation & Enrichment', 'Every lead checked, scored and routed.', '/experience/lead-generation/', 'lead-generation'],
-    ['Client Intelligence Room', 'Bring the question. Leave with the next move.', '/experience/client-intelligence-room/', 'client-intelligence-room']
+    ['Lead Generation & Enrichment', 'Every lead checked, scored and routed.', '/experience/lead-generation/', 'lead-generation']
   ];
   var here = location.pathname.replace(/index\.html$/, '');
   if (here.charAt(here.length - 1) !== '/') here += '/';
