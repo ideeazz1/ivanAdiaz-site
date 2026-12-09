@@ -10,7 +10,8 @@
     ['Registry & Console', 'Every automation reports back with a receipt.', '/console-os/', 'registry-console'],
     ['Mortgage Intelligence Core', 'Years of email, read before 7 AM.', '/experience/mortgage-intelligence/', 'mortgage-intelligence'],
     ['Daily Follow Up & EOD', 'Right people. Right time. Complete the loop.', '/experience/daily-follow-up-eod/', 'daily-followup-eod'],
-    ['Lead Generation & Enrichment', 'Every lead checked, scored and routed.', '/experience/lead-generation/', 'lead-generation']
+    ['Lead Generation & Enrichment', 'Every lead checked, scored and routed.', '/experience/lead-generation/', 'lead-generation'],
+    ['Client Intelligence Room', 'Bring the question. Leave with the next move.', '/experience/client-intelligence-room/', 'client-intelligence-room']
   ];
   var here = location.pathname.replace(/index\.html$/, '');
   if (here.charAt(here.length - 1) !== '/') here += '/';
