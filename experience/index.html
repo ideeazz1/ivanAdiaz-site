@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/experience/experience.css?v=20260827-word-cyan">
 <link rel="stylesheet" href="/experience/timeline-chips.css?v=20260827">
 <style>
+  .career-experience .experience-hero__word .experience-hero__relaxed-word { letter-spacing: normal; }
   /* Keep longer rotating phrases readable without touching the fixed headline or other pages. */
   .career-experience .experience-hero__title .experience-hero__phrase {
     font-size: min(1em, calc((100vw - 48px) / 14), 65px);
@@ -135,14 +136,14 @@
 </header>
 
 <main id="main-content" class="experience-wrap">
-  <header class="experience-hero experience-hero--optimus" data-hero-rotate data-words="Opportunity Intelligence.,Decision Engines.,Intelligent Automation.,Connected Ecosystems.,Business Operating Systems." data-interval="3500" data-hero-transition="fade">
+  <header class="experience-hero experience-hero--optimus" data-hero-rotate data-words="Opportunity Intelligence.,Decision Engines.,Intelligent Automation.,Connected Ecosystems.,Business Operating Systems." data-interval="3500" data-hero-transition="fade" data-hero-relaxed-word="Intelligence">
     <p class="experience-eyebrow experience-eyebrow--optimus">
       <span class="experience-eyebrow__rule" aria-hidden="true"></span>
       Business Analysis &amp; Process Improvement
     </p>
     <h1 class="experience-hero__title experience-hero__title--process experience-hero__title--phrases" aria-label="I design opportunity intelligence, decision engines, intelligent automation, connected ecosystems and business operating systems.">
       <span class="experience-hero__line">I design</span>
-      <span class="experience-hero__line experience-hero__phrase" aria-hidden="true"><span class="experience-hero__rotate"><span class="experience-hero__word" data-hero-word>Opportunity Intelligence.</span></span></span>
+      <span class="experience-hero__line experience-hero__phrase" aria-hidden="true"><span class="experience-hero__rotate"><span class="experience-hero__word" data-hero-word>Opportunity <span class="experience-hero__relaxed-word">Intelligence</span>.</span></span></span>
     </h1>
     <div class="experience-hero__grid">
       <p class="experience-lede experience-lede--optimus">I research how work gets done, identify problems, and design connected workflows and data structures—then help configure, test, and improve them.</p>
@@ -362,7 +363,7 @@
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
 <script src="/experience/experience-bg.js?v=20261029-mobile-perf"></script>
 <script src="/experience/project-motion.js?v=20261116-play-once" defer></script>
-<script src="/experience/experience-hero-rotate.js?v=20261029-cyan-phrases"></script>
+<script src="/experience/experience-hero-rotate.js?v=20261211-intelligence-spacing"></script>
 <script src="/config/link-btn-blob.js"></script>
 <script src="/config/site-top-bar.js"></script>
 </body>

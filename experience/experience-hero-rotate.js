@@ -22,12 +22,22 @@
   const intervalMs = Number(root.dataset.interval) || 2500;
   const charDelayMs = Number(root.dataset.charDelay) || 50;
   const fadePhrase = root.dataset.heroTransition === 'fade';
+  const relaxedWord = root.dataset.heroRelaxedWord;
   let index = 0;
 
   function renderWord(word) {
     wordEl.replaceChildren();
     if (reducedMotion || fadePhrase) {
-      wordEl.textContent = word;
+      const start = relaxedWord ? word.indexOf(relaxedWord) : -1;
+      if (start >= 0) {
+        const span = document.createElement('span');
+        span.className = 'experience-hero__relaxed-word';
+        span.textContent = relaxedWord;
+        wordEl.append(document.createTextNode(word.slice(0, start)), span,
+          document.createTextNode(word.slice(start + relaxedWord.length)));
+      } else {
+        wordEl.textContent = word;
+      }
       return;
     }
     [...word].forEach((char, i) => {
