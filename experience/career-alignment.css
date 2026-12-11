@@ -143,7 +143,7 @@
 .career-recent { margin:0 0 34px; }
 .designed-pages__row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
 }
 .designed-pages__row a {
@@ -158,14 +158,15 @@
 .designed-pages__row a:hover strong,
 .designed-pages__row a:focus-visible strong { text-decoration: underline; }
 .designed-pages__row a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-.designed-pages__row img { display: block; width: 100%; height: auto; border-radius: 11px 11px 0 0; }
+.designed-pages__row img { display: block; width: 100%; height: auto; aspect-ratio: 825 / 510; object-fit: contain; background: #f5f5f4; border-radius: 11px 11px 0 0; }
+@media (min-width: 601px) and (max-width: 850px) { .designed-pages__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .designed-pages__row strong,
 .designed-pages__row a > span { display: block; margin-inline: 14px; }
 .designed-pages__row strong { margin-top: 12px; font-family: var(--display); }
 .designed-pages__row a > span { margin-top: 4px; font-size: .83rem; color: var(--ink-soft); }
 @media (max-width: 600px) {
   .designed-pages__row {
-    grid-template-columns: repeat(3, min(82%, 290px));
+    grid-template-columns: repeat(4, min(82%, 290px));
     overflow-x: auto;
     scroll-snap-type: x proximity;
     padding: 4px 4px 10px;
@@ -220,3 +221,12 @@
 @media (prefers-reduced-motion: reduce) {
   .career-experience .experience-hero__phrase .experience-hero__word { transition: none; }
 }
+
+/* Capability maturity: compact, readable at all widths, without implying certification. */
+.career-capabilities .capability-table { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--surface); font-size: .9rem; line-height: 1.4; border-top: 1px solid var(--line); }
+.career-capabilities .capability-table :is(th,td) { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); overflow-wrap: break-word; vertical-align: top; }
+.career-capabilities .capability-table thead th { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
+.career-capabilities .capability-table thead th:last-child { width: 30%; }
+.career-capabilities .capability-table tbody th { font-weight: 500; }
+.career-capabilities .capability-table td { font-weight: 600; color: var(--ink-soft); }
+@media (max-width: 600px) { .career-capabilities .capability-table { font-size: .82rem; } .career-capabilities .capability-table :is(th,td) { padding: 9px 8px; } .career-capabilities .capability-table thead th:last-child { width: 35%; } }
