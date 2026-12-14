@@ -23,9 +23,15 @@
   const charDelayMs = Number(root.dataset.charDelay) || 50;
   const fadePhrase = root.dataset.heroTransition === 'fade';
   const relaxedWord = root.dataset.heroRelaxedWord;
+  // Preserve the opening phrase's styled lines when the rotation loops.
+  const openingLines = fadePhrase && wordEl.childElementCount ? [...wordEl.childNodes] : null;
   let index = 0;
 
   function renderWord(word) {
+    if (openingLines && word === words[0]) {
+      wordEl.replaceChildren(...openingLines);
+      return;
+    }
     wordEl.replaceChildren();
     if (reducedMotion || fadePhrase) {
       const start = relaxedWord ? word.indexOf(relaxedWord) : -1;

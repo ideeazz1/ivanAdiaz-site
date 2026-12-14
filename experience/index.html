@@ -32,9 +32,45 @@
 <link rel="stylesheet" href="/experience/experience.css?v=20260827-word-cyan">
 <link rel="stylesheet" href="/experience/timeline-chips.css?v=20260827">
 <style>
+  .experience-hero__title {
+    --hero-size: clamp(2.5rem, 7vw + 0.75rem, 7rem);
+  }
+  .h-l1, .h-l2, .h-l3 {
+    display: block;
+    width: max-content;
+    white-space: nowrap;
+  }
+  .h-l1 {
+    font-size: calc(var(--hero-size) * 1.03);
+  }
+  .h-l2 {
+    font-size: var(--hero-size);
+    letter-spacing: -0.03em;
+  }
+  .h-l3 {
+    font-size: calc(var(--hero-size) * 1.025);
+    letter-spacing: -0.035em;
+  }
+  /* The shared Outfit stylesheet lists only whole hundreds. Set the variable axis too. */
+  .h-l3, .cap-i {
+    font-weight: 750;
+    font-variation-settings: "wght" 750;
+  }
+  .cap-i {
+    display: inline-block;
+    transform: scaleX(1.12);
+    margin-right: 0.02em;
+  }
+  .h-l3 .cap-i {
+    font-weight: 800;
+    font-variation-settings: "wght" 800;
+  }
+
   /* Keep longer rotating phrases readable without touching the fixed headline or other pages. */
   .career-experience .experience-hero__title .experience-hero__phrase {
     font-size: min(1em, calc((100vw - 48px) / 14), 65px);
+    /* Reserve both lines throughout the rotation. */
+    min-height: calc(var(--hero-size) * 2.025 * 1.05);
     line-height: 1.05;
     letter-spacing: -.015em;
   }
@@ -46,7 +82,6 @@
   @media (max-width: 640px) {
     .career-experience .experience-hero__title .experience-hero__phrase {
       font-size: min(1em, calc((100vw - 48px) / 9.5), 42px);
-      min-height: 2.25em;
     }
   }
 
@@ -148,8 +183,15 @@
       Business Analysis &amp; Process Improvement
     </p>
     <h1 class="experience-hero__title experience-hero__title--process experience-hero__title--phrases" aria-label="I design opportunity intelligence, decision engines, intelligent automation, connected ecosystems and business operating systems.">
-      <span class="experience-hero__line">I design</span>
-      <span class="experience-hero__line experience-hero__phrase" aria-hidden="true"><span class="experience-hero__rotate"><span class="experience-hero__word" data-hero-word>Opportunity Intelligence.</span></span></span>
+      <span class="experience-hero__line h-l1"><span class="cap-i">I</span> design</span>
+      <span class="experience-hero__line experience-hero__phrase" aria-hidden="true">
+        <span class="experience-hero__rotate">
+          <span class="experience-hero__word" data-hero-word>
+            <span class="h-l2">Opportunity</span>
+            <span class="h-l3"><span class="cap-i">I</span>ntelligence.</span>
+          </span>
+        </span>
+      </span>
     </h1>
     <div class="experience-hero__grid">
       <p class="experience-lede experience-lede--optimus">I research how work gets done, identify problems, and design connected workflows and data structures—then help configure, test, and improve them.</p>
@@ -369,7 +411,7 @@
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
 <script src="/experience/experience-bg.js?v=20261029-mobile-perf"></script>
 <script src="/experience/project-motion.js?v=20261116-play-once" defer></script>
-<script src="/experience/experience-hero-rotate.js?v=20261211-intelligence-spacing"></script>
+<script src="/experience/experience-hero-rotate.js?v=20261214-hero-lines"></script>
 <script src="/config/link-btn-blob.js"></script>
 <script src="/config/site-top-bar.js"></script>
 </body>
