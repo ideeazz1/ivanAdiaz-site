@@ -32,8 +32,10 @@
 <link rel="stylesheet" href="/experience/experience.css?v=20260827-word-cyan">
 <link rel="stylesheet" href="/experience/timeline-chips.css?v=20260827">
 <style>
-  .experience-hero__title {
-    --hero-size: clamp(2.5rem, 7vw + 0.75rem, 7rem);
+  .career-experience .experience-hero .experience-hero__title--phrases {
+    --hero-size: clamp(2rem, 4vw + 1.4rem, 5rem);
+    font-size: var(--hero-size);
+    line-height: 1.06;
   }
   .h-l1, .h-l2, .h-l3 {
     display: block;
@@ -41,14 +43,15 @@
     white-space: nowrap;
   }
   .h-l1 {
-    font-size: calc(var(--hero-size) * 1.03);
+    font-size: calc(var(--hero-size) * 1.015);
+    letter-spacing: -0.03em;
   }
   .h-l2 {
     font-size: var(--hero-size);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.034em;
   }
   .h-l3 {
-    font-size: calc(var(--hero-size) * 1.025);
+    font-size: calc(var(--hero-size) * 1.015);
     letter-spacing: -0.035em;
   }
   /* The shared Outfit stylesheet lists only whole hundreds. Set the variable axis too. */
@@ -64,25 +67,6 @@
   .h-l3 .cap-i {
     font-weight: 800;
     font-variation-settings: "wght" 800;
-  }
-
-  /* Keep longer rotating phrases readable without touching the fixed headline or other pages. */
-  .career-experience .experience-hero__title .experience-hero__phrase {
-    font-size: min(1em, calc((100vw - 48px) / 14), 65px);
-    /* Reserve both lines throughout the rotation. */
-    min-height: calc(var(--hero-size) * 2.025 * 1.05);
-    line-height: 1.05;
-    letter-spacing: -.015em;
-  }
-  .career-experience .experience-hero__title .experience-hero__phrase .experience-hero__rotate {
-    max-width: 100%;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-  @media (max-width: 640px) {
-    .career-experience .experience-hero__title .experience-hero__phrase {
-      font-size: min(1em, calc((100vw - 48px) / 9.5), 42px);
-    }
   }
 
   .experience-bg--video .experience-bg__css { visibility: visible !important; }
@@ -186,7 +170,7 @@
       <span class="experience-hero__line h-l1"><span class="cap-i">I</span> design</span>
       <span class="experience-hero__line experience-hero__phrase" aria-hidden="true">
         <span class="experience-hero__rotate">
-          <span class="experience-hero__word" data-hero-word>
+          <span class="experience-hero__word" data-hero-word data-hero-lines>
             <span class="h-l2">Opportunity</span>
             <span class="h-l3"><span class="cap-i">I</span>ntelligence.</span>
           </span>
@@ -411,7 +395,7 @@
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
 <script src="/experience/experience-bg.js?v=20261029-mobile-perf"></script>
 <script src="/experience/project-motion.js?v=20261116-play-once" defer></script>
-<script src="/experience/experience-hero-rotate.js?v=20261214-hero-lines"></script>
+<script src="/experience/experience-hero-rotate.js?v=20261214-balanced-rotation"></script>
 <script src="/config/link-btn-blob.js"></script>
 <script src="/config/site-top-bar.js"></script>
 </body>
