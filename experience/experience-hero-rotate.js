@@ -23,9 +23,28 @@
   const charDelayMs = Number(root.dataset.charDelay) || 50;
   const fadePhrase = root.dataset.heroTransition === 'fade';
   const relaxedWord = root.dataset.heroRelaxedWord;
+  const lines = wordEl.hasAttribute('data-hero-lines') ? wordEl.children : null;
   let index = 0;
 
+  function renderLine(line, text) {
+    if (!text.startsWith('I')) {
+      line.textContent = text;
+      return;
+    }
+    const initial = document.createElement('span');
+    initial.className = 'cap-i';
+    initial.textContent = 'I';
+    line.replaceChildren(initial, text.slice(1));
+  }
+
   function renderWord(word) {
+    if (lines) {
+      // Keep “Operating Systems.” together on the last line.
+      const [first, ...rest] = word.split(' ');
+      renderLine(lines[0], first);
+      renderLine(lines[1], rest.join(' '));
+      return;
+    }
     wordEl.replaceChildren();
     if (reducedMotion || fadePhrase) {
       const start = relaxedWord ? word.indexOf(relaxedWord) : -1;
