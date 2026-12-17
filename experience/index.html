@@ -130,7 +130,7 @@
     }
   }
 </style>
-<link rel="stylesheet" href="/experience/career-alignment.css?v=20261211-capabilities">
+<link rel="stylesheet" href="/experience/career-alignment.css?v=20261217-films">
 </head>
 <body class="career-experience ivan-surface ivan-page experience-page experience-bg--css">
 <!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5HBT4J94" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) -->
@@ -236,8 +236,9 @@
   <section class="experience-work designed-pages" aria-labelledby="designed-pages">
     <h2 id="designed-pages">Product Portfolio</h2>
     <div class="designed-pages__row">
-      <a href="https://peregrin3.com/">
-        <img src="/experience/projects/peregrin3-page.webp" alt="" width="1240" height="869" loading="lazy">
+      <a href="https://peregrin3.com/" class="designed-pages__live">
+        <img src="/experience/projects/peregrin3-page.webp" alt="" width="1650" height="1020" loading="lazy">
+        <video class="designed-pages__loop" src="/experience/projects/peregrin3-loop.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         <strong>Peregrin3</strong><span>Custom business systems</span>
       </a>
       <a href="https://peregrin3.com/jobswoop/">
@@ -252,6 +253,33 @@
         <img src="/experience/projects/bid-flight-page.webp" alt="" width="825" height="510" loading="lazy">
         <strong>Bid Flight</strong><span>Government bids for small businesses</span>
       </a>
+    </div>
+  </section>
+
+  <section class="experience-work client-films" aria-labelledby="client-films">
+    <h2 id="client-films">Client Films</h2>
+    <p class="client-films__lede">Personal introduction films I write, design and render for each business. Samples shown with client details removed.</p>
+    <div class="client-films__row">
+      <figure>
+        <video playsinline preload="none" poster="/experience/projects/films/restoration.webp" src="https://peregrin3.com/home/v2/sample-restoration.mp4" aria-label="Restoration sample film, 46 s"></video>
+        <button type="button" class="client-films__play" aria-label="Play Restoration sample film"></button>
+        <figcaption><strong>Restoration</strong><span>46 s</span></figcaption>
+      </figure>
+      <figure>
+        <video playsinline preload="none" poster="/experience/projects/films/kitchen.webp" src="https://peregrin3.com/home/v2/sample-kitchen.mp4" aria-label="Kitchens sample film, 50 s"></video>
+        <button type="button" class="client-films__play" aria-label="Play Kitchens sample film"></button>
+        <figcaption><strong>Kitchens</strong><span>50 s</span></figcaption>
+      </figure>
+      <figure>
+        <video playsinline preload="none" poster="/experience/projects/films/electrical.webp" src="https://peregrin3.com/home/v2/sample-electrical.mp4" aria-label="Electrical sample film, 42 s"></video>
+        <button type="button" class="client-films__play" aria-label="Play Electrical sample film"></button>
+        <figcaption><strong>Electrical</strong><span>42 s</span></figcaption>
+      </figure>
+      <figure>
+        <video playsinline preload="none" poster="/experience/projects/films/tax.webp" src="https://peregrin3.com/home/v2/sample-tax.mp4" aria-label="Tax office sample film, 43 s"></video>
+        <button type="button" class="client-films__play" aria-label="Play Tax office sample film"></button>
+        <figcaption><strong>Tax office</strong><span>43 s</span></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -398,5 +426,11 @@
 <script src="/experience/experience-hero-rotate.js?v=20261214-balanced-rotation"></script>
 <script src="/config/link-btn-blob.js"></script>
 <script src="/config/site-top-bar.js"></script>
+<script>
+(function(){var a=document.querySelector('.designed-pages__live'),v=a&&a.querySelector('video');if(!v||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+a.addEventListener('mouseenter',function(){v.currentTime=0;a.classList.add('is-playing');v.play().catch(function(){});});
+a.addEventListener('mouseleave',function(){a.classList.remove('is-playing');v.pause();});})();
+document.querySelectorAll('.client-films__row figure').forEach(function(f,_,all){var v=f.querySelector('video'),b=f.querySelector('button');b.addEventListener('click',function(){all.forEach(function(o){if(o!==f)o.querySelector('video').pause();});v.controls=true;f.classList.add('is-on');v.play();});});
+</script>
 </body>
 </html>
