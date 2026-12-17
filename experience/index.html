@@ -130,7 +130,7 @@
     }
   }
 </style>
-<link rel="stylesheet" href="/experience/career-alignment.css?v=20261217-films">
+<link rel="stylesheet" href="/experience/career-alignment.css?v=20261217-launch-films">
 </head>
 <body class="career-experience ivan-surface ivan-page experience-page experience-bg--css">
 <!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5HBT4J94" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) -->
@@ -257,9 +257,19 @@
   </section>
 
   <section class="experience-work client-films" aria-labelledby="client-films">
-    <h2 id="client-films">Client Films</h2>
-    <p class="client-films__lede">Personal introduction films I write, design and render for each business. Samples shown with client details removed.</p>
+    <h2 id="client-films">Films</h2>
+    <p class="client-films__lede">The Peregrin3 launch, my move from mortgage lending into systems, and the personal introduction films I write, design and render for each business. Client samples shown with details removed.</p>
     <div class="client-films__row">
+      <figure class="client-films__auto">
+        <video muted loop playsinline preload="metadata" poster="/experience/projects/films/we-quietly-launched.webp" src="/experience/projects/films/we-quietly-launched.mp4" aria-label="We quietly launched Peregrin3, 17 s"></video>
+        <button type="button" class="client-films__sound" aria-label="Play We quietly launched Peregrin3 with sound">Sound on</button>
+        <figcaption><strong>We quietly launched</strong><span>17 s</span></figcaption>
+      </figure>
+      <figure>
+        <video playsinline preload="none" poster="/experience/projects/films/mortgage-to-systems.webp" src="/experience/projects/films/mortgage-to-systems.mp4" aria-label="From mortgage lending to Peregrin3, 32 s"></video>
+        <button type="button" class="client-films__play" aria-label="Play From mortgage lending to Peregrin3"></button>
+        <figcaption><strong>Mortgage to systems</strong><span>32 s</span></figcaption>
+      </figure>
       <figure>
         <video playsinline preload="none" poster="/experience/projects/films/restoration.webp" src="https://peregrin3.com/home/v2/sample-restoration.mp4" aria-label="Restoration sample film, 46 s"></video>
         <button type="button" class="client-films__play" aria-label="Play Restoration sample film"></button>
@@ -430,7 +440,10 @@
 (function(){var a=document.querySelector('.designed-pages__live'),v=a&&a.querySelector('video');if(!v||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 a.addEventListener('mouseenter',function(){v.currentTime=0;a.classList.add('is-playing');v.play().catch(function(){});});
 a.addEventListener('mouseleave',function(){a.classList.remove('is-playing');v.pause();});})();
-document.querySelectorAll('.client-films__row figure').forEach(function(f,_,all){var v=f.querySelector('video'),b=f.querySelector('button');b.addEventListener('click',function(){all.forEach(function(o){if(o!==f)o.querySelector('video').pause();});v.controls=true;f.classList.add('is-on');v.play();});});
+(function(){var all=document.querySelectorAll('.client-films__row figure'),auto=document.querySelector('.client-films__auto'),av=auto&&auto.querySelector('video'),live=false;
+function others(f){all.forEach(function(o){if(o!==f)o.querySelector('video').pause();});}
+all.forEach(function(f){var v=f.querySelector('video'),b=f.querySelector('button');b.addEventListener('click',function(){others(f);if(f===auto){live=true;v.loop=false;v.muted=false;v.currentTime=0;}v.controls=true;f.classList.add('is-on');v.play();});v.addEventListener('play',function(){if(f!==auto||live)others(f);});});
+if(av&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){new IntersectionObserver(function(es){es.forEach(function(e){if(live)return;if(e.isIntersecting)av.play().catch(function(){});else av.pause();});},{threshold:.4}).observe(av);}})();
 </script>
 </body>
 </html>
