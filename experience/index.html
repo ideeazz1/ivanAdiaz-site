@@ -130,7 +130,7 @@
     }
   }
 </style>
-<link rel="stylesheet" href="/experience/career-alignment.css?v=20261217-launch-films">
+<link rel="stylesheet" href="/experience/career-alignment.css?v=20261218-films-carousel">
 </head>
 <body class="career-experience ivan-surface ivan-page experience-page experience-bg--css">
 <!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5HBT4J94" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) -->
@@ -259,7 +259,10 @@
   <section class="experience-work client-films" aria-labelledby="client-films">
     <h2 id="client-films">Films</h2>
     <p class="client-films__lede">The Peregrin3 launch, my move from mortgage lending into systems, and the personal introduction films I write, design and render for each business. Client samples shown with details removed.</p>
-    <div class="client-films__row">
+    <div class="client-films__stage">
+    <button type="button" class="client-films__nav client-films__nav--prev" aria-label="Previous film"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="client-films__nav client-films__nav--next" aria-label="Next film"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="client-films__row" tabindex="0" role="region" aria-label="Films, scroll sideways">
       <figure class="client-films__auto">
         <video muted loop playsinline preload="metadata" poster="/experience/projects/films/we-quietly-launched.webp" src="/experience/projects/films/we-quietly-launched.mp4" aria-label="We quietly launched Peregrin3, 17 s"></video>
         <button type="button" class="client-films__sound" aria-label="Play We quietly launched Peregrin3 with sound">Sound on</button>
@@ -269,6 +272,11 @@
         <video playsinline preload="none" poster="/experience/projects/films/mortgage-to-systems.webp" src="/experience/projects/films/mortgage-to-systems.mp4" aria-label="From mortgage lending to Peregrin3, 32 s"></video>
         <button type="button" class="client-films__play" aria-label="Play From mortgage lending to Peregrin3"></button>
         <figcaption><strong>Mortgage to systems</strong><span>32 s</span></figcaption>
+      </figure>
+      <figure>
+        <video playsinline preload="none" poster="/experience/projects/films/insurance.webp" src="https://peregrin3.com/home/v2/sample-insurance.mp4" aria-label="Insurance agency sample film, 50 s"></video>
+        <button type="button" class="client-films__play" aria-label="Play Insurance agency sample film"></button>
+        <figcaption><strong>Insurance agency</strong><span>50 s</span></figcaption>
       </figure>
       <figure>
         <video playsinline preload="none" poster="/experience/projects/films/restoration.webp" src="https://peregrin3.com/home/v2/sample-restoration.mp4" aria-label="Restoration sample film, 46 s"></video>
@@ -290,6 +298,8 @@
         <button type="button" class="client-films__play" aria-label="Play Tax office sample film"></button>
         <figcaption><strong>Tax office</strong><span>43 s</span></figcaption>
       </figure>
+    </div>
+    <div class="client-films__bar" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
@@ -436,6 +446,23 @@
 <script src="/experience/experience-hero-rotate.js?v=20261214-balanced-rotation"></script>
 <script src="/config/link-btn-blob.js"></script>
 <script src="/config/site-top-bar.js"></script>
+<script>
+(function(){var row=document.querySelector('.client-films__row');if(!row)return;
+var figs=[].slice.call(row.children),prev=document.querySelector('.client-films__nav--prev'),next=document.querySelector('.client-films__nav--next'),bar=document.querySelector('.client-films__bar i'),ticking=false;
+function layout(){ticking=false;var r=row.getBoundingClientRect(),mid=r.left+r.width/2,best=null,bd=1e9;
+ figs.forEach(function(f){var b=f.getBoundingClientRect(),d=(b.left+b.width/2-mid)/(b.width+20),a=Math.min(Math.abs(d),2);
+  f.style.setProperty('--s',(1-a*.08).toFixed(3));f.style.setProperty('--o',(1-a*.28).toFixed(3));if(Math.abs(d)<bd){bd=Math.abs(d);best=f}});
+ figs.forEach(function(f){f.classList.toggle('is-center',f===best)});
+ var max=row.scrollWidth-row.clientWidth;if(bar)bar.style.width=(max>0?(row.scrollLeft/max)*100:100)+'%';
+ if(prev)prev.disabled=row.scrollLeft<4;if(next)next.disabled=row.scrollLeft>max-4}
+function q(){if(!ticking){ticking=true;requestAnimationFrame(layout)}}
+function step(n){var w=figs[0].getBoundingClientRect().width+20;row.scrollBy({left:n*w,behavior:'smooth'})}
+row.addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
+if(prev)prev.addEventListener('click',function(){step(-1)});if(next)next.addEventListener('click',function(){step(1)});
+row.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+figs.forEach(function(f){f.addEventListener('click',function(e){if(!f.classList.contains('is-center')&&!e.target.closest('button')){e.preventDefault();var b=f.getBoundingClientRect(),r=row.getBoundingClientRect();row.scrollBy({left:b.left+b.width/2-(r.left+r.width/2),behavior:'smooth'})}},true)});
+layout();})();
+</script>
 <script>
 (function(){var a=document.querySelector('.designed-pages__live'),v=a&&a.querySelector('video');if(!v||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 a.addEventListener('mouseenter',function(){v.currentTime=0;a.classList.add('is-playing');v.play().catch(function(){});});
