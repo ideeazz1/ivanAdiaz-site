@@ -263,15 +263,16 @@
     <button type="button" class="client-films__nav client-films__nav--prev" aria-label="Previous film"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" class="client-films__nav client-films__nav--next" aria-label="Next film"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <div class="client-films__row" tabindex="0" role="region" aria-label="Films, scroll sideways">
-      <figure class="client-films__auto">
-        <video muted loop playsinline preload="metadata" poster="/experience/projects/films/we-quietly-launched.webp" src="/experience/projects/films/we-quietly-launched.mp4" aria-label="We quietly launched Peregrin3, 17 s"></video>
-        <button type="button" class="client-films__sound" aria-label="Play We quietly launched Peregrin3 with sound">Sound on</button>
-        <figcaption><strong>We quietly launched</strong><span>17 s</span></figcaption>
+      <!-- Most recent first. Add every new video at the top. -->
+      <figure>
+        <video playsinline preload="none" poster="/experience/projects/films/customer-scout.webp" src="https://peregrin3.com/home/v2/sample-customer-scout.mp4" aria-label="Customer Scout, 30 s"></video>
+        <button type="button" class="client-films__play" aria-label="Play Customer Scout"></button>
+        <figcaption><strong>Customer Scout</strong><span>30 s</span></figcaption>
       </figure>
       <figure>
-        <video playsinline preload="none" poster="/experience/projects/films/who-i-am.webp" src="/experience/projects/films/who-i-am.mp4" aria-label="Who I am, from mortgage lending to Peregrin3, 36 s"></video>
-        <button type="button" class="client-films__play" aria-label="Play Who I am"></button>
-        <figcaption><strong>Who I am</strong><span>36 s</span></figcaption>
+        <video playsinline preload="none" poster="/experience/projects/films/already-have-a-crm.webp" src="https://peregrin3.com/home/v2/sample-already-have-a-crm.mp4" aria-label="Already have a CRM?, 29 s"></video>
+        <button type="button" class="client-films__play" aria-label="Play Already have a CRM?"></button>
+        <figcaption><strong>Already have a CRM?</strong><span>29 s</span></figcaption>
       </figure>
       <figure>
         <video playsinline preload="none" poster="/experience/projects/films/ten-years-v5.webp" src="/experience/projects/films/ten-years-v5.mp4" aria-label="Ten years of databases, 66 s"></video>
@@ -279,9 +280,19 @@
         <figcaption><strong>Ten years of databases</strong><span>66 s</span></figcaption>
       </figure>
       <figure>
+        <video playsinline preload="none" poster="/experience/projects/films/who-i-am.webp" src="/experience/projects/films/who-i-am.mp4" aria-label="Who I am, from mortgage lending to Peregrin3, 36 s"></video>
+        <button type="button" class="client-films__play" aria-label="Play Who I am"></button>
+        <figcaption><strong>Who I am</strong><span>36 s</span></figcaption>
+      </figure>
+      <figure>
         <video playsinline preload="none" poster="/experience/projects/films/insurance.webp" src="https://peregrin3.com/home/v2/sample-insurance.mp4" aria-label="Insurance agency sample film, 50 s"></video>
         <button type="button" class="client-films__play" aria-label="Play Insurance agency sample film"></button>
         <figcaption><strong>Insurance agency</strong><span>50 s</span></figcaption>
+      </figure>
+      <figure class="client-films__auto">
+        <video muted loop playsinline preload="metadata" poster="/experience/projects/films/we-quietly-launched.webp" src="/experience/projects/films/we-quietly-launched.mp4" aria-label="We quietly launched Peregrin3, 17 s"></video>
+        <button type="button" class="client-films__sound" aria-label="Play We quietly launched Peregrin3 with sound">Sound on</button>
+        <figcaption><strong>We quietly launched</strong><span>17 s</span></figcaption>
       </figure>
       <figure>
         <video playsinline preload="none" poster="/experience/projects/films/restoration.webp" src="https://peregrin3.com/home/v2/sample-restoration.mp4" aria-label="Restoration sample film, 46 s"></video>
