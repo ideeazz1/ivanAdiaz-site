@@ -1,19 +1,13 @@
 {
   "source": "Authenticated GitHub GraphQL API: user.contributionsCollection.contributionCalendar",
   "account": "ideeazz1",
-  "retrievedAt": "2026-12-23T11:21:33Z",
-  "windowStart": "2026-09-25",
-  "windowEnd": "2026-12-23",
+  "retrievedAt": "2026-12-24T11:20:54Z",
+  "windowStart": "2026-09-26",
+  "windowEnd": "2026-12-24",
   "windowDays": 90,
   "levelBasis": "Quartiles of non-zero days within this window",
-  "totalContributions": 37781,
+  "totalContributions": 38065,
   "days": [
-    {
-      "date": "2026-09-25",
-      "contributionCount": 54,
-      "level": 1,
-      "weekday": 5
-    },
     {
       "date": "2026-09-26",
       "contributionCount": 9,
@@ -305,7 +299,7 @@
     {
       "date": "2026-11-13",
       "contributionCount": 106,
-      "level": 3,
+      "level": 2,
       "weekday": 5
     },
     {
@@ -377,7 +371,7 @@
     {
       "date": "2026-11-25",
       "contributionCount": 107,
-      "level": 3,
+      "level": 2,
       "weekday": 3
     },
     {
@@ -449,7 +443,7 @@
     {
       "date": "2026-12-07",
       "contributionCount": 63,
-      "level": 2,
+      "level": 1,
       "weekday": 1
     },
     {
@@ -544,9 +538,15 @@
     },
     {
       "date": "2026-12-23",
-      "contributionCount": 87,
-      "level": 2,
+      "contributionCount": 304,
+      "level": 4,
       "weekday": 3
+    },
+    {
+      "date": "2026-12-24",
+      "contributionCount": 121,
+      "level": 3,
+      "weekday": 4
     }
   ]
 }
