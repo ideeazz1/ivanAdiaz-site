@@ -48,7 +48,7 @@ function currentListing(row) {
 }
 function setText(id, text) { el(id).textContent = text; }
 
-async function search(zip, preserveSize = false) {
+async function search(zip, preserveSize = false, fromLink = false) {
   lookup?.abort();
   const request = new AbortController();
   lookup = request;
@@ -58,7 +58,7 @@ async function search(zip, preserveSize = false) {
   points = [];
   clearTimeout(graphDebounce);
   setText('zipmsg', 'Looking up ZIP ' + zip + '…');
-  track('try_zip');
+  if (!fromLink) track('try_zip');
   try {
     const response = await fetch(marketEndpoint, {
       method: 'POST', credentials: 'omit', cache: 'no-store', signal: request.signal,
@@ -97,7 +97,8 @@ async function search(zip, preserveSize = false) {
       : 'Ask about time on market and competing offers for homes in the neighborhood you want.');
     drawChart();
     renderNearby();
-    el('marketTitle').scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    // A linked ZIP loads by itself, so leave the visitor on the headline.
+    if (!fromLink) el('marketTitle').scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
     track('chart_view');
   } catch (error) {
     if (lookup === request && !request.signal.aborted) {
@@ -393,8 +394,8 @@ new ResizeObserver(() => {
   if (market && graph.clientWidth !== lastChartWidth) drawChart();
 }).observe(graph);
 track('start');
-const linkedZip = new URLSearchParams(location.search).get('zip');
+const linkedZip = history.state?.explorerZip;
 if (/^\d{5}$/.test(linkedZip || '')) {
   el('zip').value = linkedZip;
-  search(linkedZip);
+  search(linkedZip, false, true);
 }
