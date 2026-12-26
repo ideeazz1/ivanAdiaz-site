@@ -8,6 +8,10 @@ const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const rates = JSON.parse(read('mortgage/then-and-now/rates.json'));
 assert.deepEqual(rates, parse(read('scripts/pmms-weekly.txt')), 'rates.json is out of date');
 assert.throws(() => parse('latest 2026-02-05 6\n2026-01 6 6 6 6\n2026-03 6 6 6 6'));
+// The first weeks of a new month update today's rate; the month gets an average once it has four weeks.
+assert.deepEqual(parse('latest 2027-01-07 7.3\n2026-12 7 7 7 7\n2027-01 7.3'), {...parse('latest 2026-12-24 7\n2026-12 7 7 7 7'), latest: {date: '2027-01-07', rate: 7.3}});
+assert.throws(() => parse('latest 2027-02-04 7\n2026-12 7 7 7 7\n2027-01 7 7\n2027-02 7'), /Bad row/);
+assert.throws(() => parse('latest 2027-01-07 7.4\n2026-12 7 7 7 7\n2027-01 7.3'), /Latest does not match/);
 
 // $300,000 less 10% down at 6% for 30 years is the textbook $1,618.79.
 assert.equal(N.monthlyPayment(300000, 6).toFixed(2), '1618.79');

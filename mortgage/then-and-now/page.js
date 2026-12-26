@@ -11,6 +11,9 @@ const rate = v => v.toFixed(2) + '%';
 const label = m => new Intl.DateTimeFormat('en-US', {month: 'short', year: 'numeric', timeZone: 'UTC'}).format(new Date(m.slice(0, 7) + '-01T00:00:00Z'));
 const day = d => new Intl.DateTimeFormat('en-US', {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'}).format(new Date(d + 'T00:00:00Z'));
 let rates, current = 0;
+const plainHeadline = $('headline').textContent;
+const showHeadline = since => text('headline', !since ? plainHeadline : 'You were looking for a home in ' +
+  new Intl.DateTimeFormat('en-US', {month: 'long', year: 'numeric', timeZone: 'UTC'}).format(new Date(since + '-01T00:00:00Z')) + '. Here’s what changed.');
 
 // Categories only. A ZIP, a month or a dollar figure never goes to analytics.
 const track = (event, props = {}) => { if (Array.isArray(window.dataLayer)) window.dataLayer.push({event: 'thennow_' + event, ...props}); };
@@ -117,6 +120,7 @@ function showSources(c) {
 async function look(zip, since, entry) {
   const turn = ++current;
   $('result').hidden = true;
+  showHeadline(since);
   text('status', 'Looking up ' + zip + '…');
   try {
     rates ??= fetch('./rates.json').then(r => { if (!r.ok) throw new Error('rates'); return r.json(); });
@@ -131,6 +135,7 @@ async function look(zip, since, entry) {
     }
     if (!valid(data, zip)) throw new Error('market');
     const c = N.compare(data, since, published);
+    showHeadline(c.since);                                  // A month the numbers can't compare is not named.
     showValues(c);
     text('creditFigure', usd(c.credit));
     text('creditText', 'That is 3% of a typical ' + usd(c.now.value_usd) + ' home in ' + zip + '. It could go toward closing costs or a lower rate.');
@@ -155,7 +160,7 @@ $('apply').addEventListener('click', () => track('apply'));
 const linked = history.state || {}, zip = N.isZip(linked.zip) ? linked.zip : null, since = N.isMonth(linked.since) ? linked.since : null;
 if (since) {
   $('month').value = since.slice(5); $('year').value = since.slice(0, 4);
-  text('headline', 'You were looking for a home in ' + new Intl.DateTimeFormat('en-US', {month: 'long', year: 'numeric', timeZone: 'UTC'}).format(new Date(since + '-01T00:00:00Z')) + '. Here’s what changed.');
+  showHeadline(since);
   if (!zip) text('lede', 'What ZIP are you looking in now? Enter it to see prices, seller help, and the payment today.');
 }
 if (zip) text('lede', 'Prices, seller help, and the payment today, in dollars. Change the ZIP if you’re looking somewhere else.');
