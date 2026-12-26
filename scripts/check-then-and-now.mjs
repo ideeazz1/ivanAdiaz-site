@@ -41,6 +41,8 @@ assert.deepEqual([c.variant, c.payment.base], ['what_changed', null]);
 c = run([300000, null, 320000, 330000], '2024-01');                 // missing month is never filled in
 assert.deepEqual([c.sinceStatus, c.then], ['gap', null]);
 for (const since of [null, undefined, '', '2024-13', '2024-03', '2030-01']) assert.equal(run([400000, 380000, 360000, 350000], since).sinceStatus, 'none');
+const tag = l => { const x = run([1, 1, 1, 1], null, l).listing; return [x.room, x.few]; };
+assert.deepEqual([tag(listing(29, 90)), tag(listing(1000, 30)), tag(listing(30, 45))], [[false, true], [false, false], [true, false]]);
 assert.equal(run([1, 1, 1, 1], null, listing(29, 90)).listing.room, false);
 assert.equal(run([1, 1, 1, 1], null, listing(100, 44)).listing.room, false);
 assert.equal(run([1, 1, 1, 1], null, listing(30, 45)).listing.room, true);

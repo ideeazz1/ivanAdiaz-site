@@ -53,7 +53,7 @@
     }
     const l = market.listing;
     const listing = l && Number.isFinite(l.active_listing_count) && Number.isFinite(l.median_days_on_market)
-      ? {count: l.active_listing_count, days: l.median_days_on_market, month: l.as_of.slice(0, 7),
+      ? {count: l.active_listing_count, days: l.median_days_on_market, month: l.as_of.slice(0, 7), few: l.active_listing_count < MIN_LISTINGS,
          room: l.active_listing_count >= MIN_LISTINGS && l.median_days_on_market >= MIN_DAYS} : null;
     return {zip: market.zip, since: sinceStatus === 'none' ? null : since, sinceStatus, sinceRate: sinceStatus === 'none' ? null : rates.monthly[since] ?? null,
       historyStart: first, now, then, peak, vsThen, vsPeak, variant, credit: now.value_usd * CREDIT_PCT / 100, payment, listing};

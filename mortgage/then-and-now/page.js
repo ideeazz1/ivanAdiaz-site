@@ -68,13 +68,13 @@ function showValues(c) {
 function showChoice(c) {
   $('choice').hidden = !c.listing;
   if (!c.listing) return;
-  const {count, days, room, month} = c.listing;
+  const {count, days, room, few, month} = c.listing;
   text('choiceHead', room ? 'You have homes to choose from' : 'What is for sale right now');
   $('choiceFigures').replaceChildren(...[[num(count), count === 1 ? 'home for sale' : 'homes for sale'], [num(days) + (days === 1 ? ' day' : ' days'), 'typical time on the market']].map(([big, small]) => {
     const box = document.createElement('div'), strong = document.createElement('strong');
     strong.textContent = big; box.append(strong, small); return box;
   }));
-  text('choiceText', room ? 'When homes sit this long, a buyer often has more say:' : 'There isn’t much for sale here, so it helps to have your numbers ready before the right home shows up.');
+  text('choiceText', room ? 'When homes sit this long, a buyer often has more say:' : (few ? 'There isn’t much for sale here' : 'Homes here are selling fairly quickly') + ', so it helps to have your numbers ready before the right home shows up.');
   $('choiceList').replaceChildren(...(room ? ['You may not need to bid over the asking price.', 'A seller may consider more options, like a credit or repairs.', 'You can go for the home and location you really want, instead of your second choice after losing a bid.'] : []).map(t => {
     const li = document.createElement('li'); li.textContent = t; return li;
   }));
