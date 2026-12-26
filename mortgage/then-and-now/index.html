@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+// Runs before any analytics. Keeps the linked ZIP and month for this page and takes them out of the address.
+(function () {
+  var url = new URL(location.href), q = url.searchParams, zip = q.get('zip'), since = q.get('since');
+  if (zip === null && since === null) return;
+  q.delete('zip'); q.delete('since');
+  history.replaceState({
+    zip: /^\d{5}$/.test(zip || '') ? zip : null,
+    since: /^(19|20)\d{2}-(0[1-9]|1[0-2])$/.test(since || '') ? since : null
+  }, '', url);
+})();
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5HBT4J94');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Home prices then and now · Ivan Diaz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../explorer/shopper.css">
+<link rel="stylesheet" href="./page.css">
+<script defer src="/config/plausible.js"></script>
+<script defer src="/config/clarity.js"></script>
+</head><body>
+<header class="bar"><div class="wrap"><a href="/mortgage/">Ivan Diaz</a><span>Then and now</span></div></header>
+<main class="wrap" data-clarity-mask="true">
+  <header class="intro">
+    <h1 id="headline">What changed since you last looked for a home?</h1>
+    <p class="lede" id="lede">Enter a ZIP to see what happened to prices, what a seller could help with, and what the payment looks like today.</p>
+  </header>
+  <form id="lookup" class="search card">
+    <div><label for="zip">ZIP</label><input id="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required placeholder="e.g. 78660" autocomplete="off"></div>
+    <div><label for="month">When you were looking</label><select id="month"><option value="">Month</option></select></div>
+    <div><label for="year">Year</label><select id="year"><option value="">Year</option></select></div>
+    <button type="submit" class="primary">See what changed</button>
+  </form>
+  <p id="status" role="status"></p>
+  <noscript><p>Turn on JavaScript to look up a ZIP, or call Ivan at (415) 271-7740.</p></noscript>
+
+  <div id="result" hidden>
+    <section class="section card" aria-labelledby="valuesHead">
+      <h2 id="valuesHead"></h2>
+      <p class="big" id="valuesFigure"></p>
+      <p id="valuesText"></p>
+      <div id="bars" class="bars"></div>
+      <p class="detail" id="valuesNote"></p>
+    </section>
+    <section class="section card" aria-labelledby="creditHead">
+      <h2 id="creditHead">A seller could help with your costs</h2>
+      <p class="big" id="creditFigure"></p>
+      <p id="creditText"></p>
+      <p class="detail">A credit is negotiated with the seller. It isn’t guaranteed, and your loan program limits how much you can use.</p>
+    </section>
+    <section class="section card" id="choice" aria-labelledby="choiceHead">
+      <h2 id="choiceHead"></h2>
+      <div class="pairs" id="choiceFigures"></div>
+      <p id="choiceText"></p>
+      <ul id="choiceList"></ul>
+      <p class="detail" id="choiceNote"></p>
+    </section>
+    <section class="section rate-panel" aria-labelledby="rateHead">
+      <h2 id="rateHead">What about rates?</h2>
+      <p id="rateText"></p>
+      <div class="scroll"><table id="rateTable"></table></div>
+      <p id="rateVerdict" class="verdict"></p>
+      <p class="detail">Principal and interest only, 30-year fixed, 10% down, on the typical home value shown. Taxes, insurance and mortgage insurance are extra. These are national average rates, not an offer or a quote for you.</p>
+    </section>
+    <section class="section contact">
+      <h2>Want these numbers for a home you like?</h2>
+      <p>Tell Ivan the ZIP and the monthly payment you want. He’ll show you what fits.</p>
+      <a href="tel:+14152717740" class="primary" id="call">Call Ivan: (415) 271-7740</a>
+      <p class="second"><a id="apply" href="https://assurancemortgage.com/assurance_officers/ivan-diaz/" rel="noopener noreferrer">Ready now? Apply online</a></p>
+    </section>
+    <p class="sources" id="sources"></p>
+  </div>
+</main>
+<footer class="wrap">Ivan Diaz · NMLS 501968 · Licensed: CA, TX, NM &amp; AR · Assurance Financial Group, LLC · NMLS 70876 · Equal Housing Opportunity. Illustrations use the assumptions shown. Rates and terms vary.</footer>
+<script src="./numbers.js" defer></script>
+<script src="./page.js" defer></script>
+</body></html>
