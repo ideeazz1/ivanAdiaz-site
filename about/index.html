@@ -58,5 +58,5 @@ $('#share').onclick=async()=>{const url=location.href;try{if(navigator.share){aw
 let d=$('#film-dialog'),v=$('#video');document.querySelectorAll('[data-video]').forEach(a=>a.addEventListener('click',e=>{if(!d.showModal)return;e.preventDefault();$('#film-title').textContent=a.querySelector('.caption').textContent;$('#video-link').href=a.href;v.src='https://peregrin3.com/home/v2/'+a.dataset.video+'.mp4';v.poster=a.querySelector('img').src;d.showModal();v.play().catch(()=>{});}));
 $('#close').onclick=()=>d.close();d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()});d.addEventListener('click',e=>{if(e.target===d)d.close()});
 </script>
-<script defer src="https://rawcdn.githack.com/ideeazz1/peregrin3-site/176225ae8b3535ad8761d2b3492ef589cc3849b1/social/social-films.js"></script>
+<script defer src="https://rawcdn.githack.com/ideeazz1/peregrin3-site/64dfc6bc12fc7faf0a2f58fb40c2849f7751eea0/social/social-films.js"></script>
 </body></html>

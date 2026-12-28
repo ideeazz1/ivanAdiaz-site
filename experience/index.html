@@ -483,6 +483,6 @@ function others(f){all.forEach(function(o){if(o!==f)o.querySelector('video').pau
 all.forEach(function(f){var v=f.querySelector('video'),b=f.querySelector('button');b.addEventListener('click',function(){others(f);if(f===auto){live=true;v.loop=false;v.muted=false;v.currentTime=0;}v.controls=true;f.classList.add('is-on');v.play();});v.addEventListener('play',function(){if(f!==auto||live)others(f);});});
 if(av&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){new IntersectionObserver(function(es){es.forEach(function(e){if(live)return;if(e.isIntersecting)av.play().catch(function(){});else av.pause();});},{threshold:.4}).observe(av);}})();
 </script>
-<script defer src="https://rawcdn.githack.com/ideeazz1/peregrin3-site/176225ae8b3535ad8761d2b3492ef589cc3849b1/social/social-films.js"></script>
+<script defer src="https://rawcdn.githack.com/ideeazz1/peregrin3-site/64dfc6bc12fc7faf0a2f58fb40c2849f7751eea0/social/social-films.js"></script>
 </body>
 </html>
