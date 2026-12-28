@@ -39,6 +39,7 @@ h1{font-size:42px;font-weight:600;line-height:1.04;letter-spacing:-.055em;margin
 <a class="tile" href="https://peregrin3.com/nido/"><img src="nido.png" alt="" loading="lazy"><div class="tile-text"><h3>Nido</h3><p data-en="Tax help · Hablamos español" data-es="Asistencia con sus impuestos">Tax help · Hablamos español</p></div></a>
 <a class="tile" href="https://peregrin3.com/bid-flight/"><img src="bidflight.png" alt="" loading="lazy"><div class="tile-text"><h3>Bid Flight</h3><p data-en="Local government bid opportunities" data-es="Oportunidades de contratación pública">Local government bid opportunities</p></div></a>
 </div>
+<div data-social-films hidden><h2 class="section-head" data-en="Latest videos" data-es="Videos recientes">Latest videos</h2></div>
 <h2 class="section-head" data-en="Watch what’s possible" data-es="Vea lo que es posible">Watch what’s possible</h2>
 <div class="films">
 <a class="film" data-video="launch-reel" data-title="Why Peregrin3" href="https://peregrin3.com/#film"><div class="poster"><img src="launch.webp" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></div><div class="caption" data-en="Why Peregrin3" data-es="Por qué Peregrin3">Why Peregrin3</div></a>
@@ -57,4 +58,5 @@ $('#share').onclick=async()=>{const url=location.href;try{if(navigator.share){aw
 let d=$('#film-dialog'),v=$('#video');document.querySelectorAll('[data-video]').forEach(a=>a.addEventListener('click',e=>{if(!d.showModal)return;e.preventDefault();$('#film-title').textContent=a.querySelector('.caption').textContent;$('#video-link').href=a.href;v.src='https://peregrin3.com/home/v2/'+a.dataset.video+'.mp4';v.poster=a.querySelector('img').src;d.showModal();v.play().catch(()=>{});}));
 $('#close').onclick=()=>d.close();d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()});d.addEventListener('click',e=>{if(e.target===d)d.close()});
 </script>
+<script defer src="https://peregrin3.com/social/social-films.js"></script>
 </body></html>
