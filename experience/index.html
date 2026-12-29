@@ -256,6 +256,10 @@
     </div>
   </section>
 
+  <section class="experience-work" id="demos" data-site-demos aria-labelledby="demos-title">
+    <h2 id="demos-title">Website Demos</h2>
+  </section>
+
   <!-- Posted social videos. The list lives in ideeazz1/peregrin3-site social/README.md. -->
   <section class="experience-work social-films" aria-labelledby="social-films" data-social-films hidden>
     <h2 id="social-films">Latest Videos</h2>
@@ -483,6 +487,6 @@ function others(f){all.forEach(function(o){if(o!==f)o.querySelector('video').pau
 all.forEach(function(f){var v=f.querySelector('video'),b=f.querySelector('button');b.addEventListener('click',function(){others(f);if(f===auto){live=true;v.loop=false;v.muted=false;v.currentTime=0;}v.controls=true;f.classList.add('is-on');v.play();});v.addEventListener('play',function(){if(f!==auto||live)others(f);});});
 if(av&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){new IntersectionObserver(function(es){es.forEach(function(e){if(live)return;if(e.isIntersecting)av.play().catch(function(){});else av.pause();});},{threshold:.4}).observe(av);}})();
 </script>
-<script defer src="https://peregrin3.com/social/social-films.js"></script>
+<script defer src="https://peregrin3.com/social/social-films.js?v=demos1"></script>
 </body>
 </html>
