@@ -86,7 +86,7 @@ export function createScene({ Path2D, makeCanvas }) {
     const kd = Math.max(0, n[0] * KEY[0] + n[1] * KEY[1] + n[2] * KEY[2]);
     const ks = Math.pow(Math.max(0, r[0] * KEY[0] + r[1] * KEY[1] + r[2] * KEY[2]), 7), rs = Math.pow(Math.max(0, r[0] * RIM[0] + r[1] * RIM[1] + r[2] * RIM[2]), 4);
     const m = (0.36 + 0.68 * kd) * tone * gain, w = ks * 46 + sweep * 92 + fire * 150, o = rs * 50 + fire * 60;
-    return `rgb(${Math.min(255, base[0] * m + w + o) | 0},${Math.min(255, base[1] * m + w * 0.84 + o * 0.5) | 0},${Math.min(255, base[2] * m + w * 0.73 + o * 0.24) | 0})`;
+    return `rgb(${Math.min(255, base[0] * m + w + o) | 0},${Math.min(255, base[1] * m + w * 0.83 + o * 0.5) | 0},${Math.min(255, base[2] * m + w * 0.83 + o * 0.26) | 0})`;
   }
 
   function quad(g, a, b, c, d) { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath(); }
@@ -190,7 +190,7 @@ export function createScene({ Path2D, makeCanvas }) {
     const mid = view(0, 0, 0), k = mid[3], built = smooth((T - 1) / 1.6), beat = waves.reduce((v, w) => v + Math.exp(-(s.time - w.t) * 2.2) * w.power, 0);
     const st = apps.map(appState);
     g.globalCompositeOperation = 'lighter';
-    add(g, glow, mid[0], mid[1] + k * 0.15, k * 3, (0.5 + beat * 0.09) * built); add(g, glow, mid[0], mid[1], k * 1.9, 0.4 * built);
+    add(g, glow, mid[0], mid[1] + k * 0.15, k * 2.35, (0.55 + beat * 0.09) * built); add(g, glow, mid[0], mid[1], k * 1.7, 0.4 * built);
     for (const d of dust) { const y = ((d[2] * 5 + s.time * (0.1 + d[3] * 0.2)) % 5) - 2.5, o = Math.sin(((y + 2.5) / 5) * Math.PI) * (0.2 + d[4] * 0.6) * smooth(T / 1.4); const p = turned(Math.cos(d[0]) * d[1], y, Math.sin(d[0]) * d[1]); add(g, hot, p[0], p[1], p[3] * (0.02 + d[3] * 0.035), o); }
     apps.forEach((a, i) => { if (a.low) line(g, a, st[i]); });
     g.globalCompositeOperation = 'source-over';

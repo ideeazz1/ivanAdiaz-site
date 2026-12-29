@@ -9,7 +9,7 @@ if (g && window.Path2D && !matchMedia('(prefers-reduced-motion:reduce)').matches
     raf = 0; if (!seen || document.hidden || !w) return;
     const ms = last ? now - last : 16; last = now;
     const r = canvas.getBoundingClientRect(), mid = (r.top + r.height / 2) / innerHeight;
-    if (s.shown < 0 && mid < 0.95) s.shown = s.time;
+    if (s.shown < 0 && innerHeight - r.top > r.height * 0.5) s.shown = s.time; // start once half of it is in view
     s.scrollTo = Math.max(-0.6, Math.min(0.6, mid - 0.5));
     scene.step(ms / 1000);
     // Lower the sharpness once if a phone can't keep up
