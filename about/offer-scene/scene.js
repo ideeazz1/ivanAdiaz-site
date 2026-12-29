@@ -1,6 +1,7 @@
-// The offer's database, alive: scattered records fly in and become one database, then Gmail,
-// Outlook, a calendar and invoices feed it one at a time, and each new record lands in the
-// panel below. Names and amounts are made up. Drawn on a plain canvas, so it needs no library.
+// The offer, at work: records fly in and become one database, fed by the software the owner
+// already uses. Then it does five different jobs, one after another. Each job opens its own
+// panel, finishes its records and adds to the money found. Last, the owner asks it a question.
+// The business, people and amounts are made up. Drawn on a plain canvas, so it needs no library.
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const outExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 const smooth = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
@@ -11,26 +12,39 @@ const N = 6, STEP = 0.47, HALF = 0.222, HIGH = 0.085, LAYERS = 3, GAP = 0.36;
 const KEY = norm([-0.5, 0.85, 0.3]), RIM = norm([0.7, 0.35, -0.7]);
 const TOP = [222, 146, 100], MID = [66, 44, 46], LOW = [42, 33, 42], CREAM = [255, 233, 210];
 const PALE = ['0,4', '1,1', '2,3', '4,0', '4,3', '3,5', '5,1'];
-// Everything is laid out on a 335 x 448 sheet and scaled to the space it gets
-const SHEET = [335, 448], SLAB = 160, UNIT = 53, PANEL = [14, 285, 307, 153], ROW = 34, ROW0 = 32, ROWGAP = 38;
-const NODES = [
-  { id: 'gmail', box: [14, 12, 148, 50], cell: [1, 2], en: ['Gmail', 'Finds new leads'], es: ['Gmail', 'Detecta clientes'] },
-  { id: 'outlook', box: [173, 12, 148, 50], cell: [3, 4], en: ['Outlook', 'Tracks replies'], es: ['Outlook', 'Sigue respuestas'] },
-  { id: 'calendar', box: [14, 224, 122, 42], cell: [0, 1], low: true, en: ['Calendar', 'Books visits'], es: ['Calendario', 'Agenda citas'], d: ['M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z', 'M4 10h16M8 3v4M16 3v4', 'M8.500 14.500l2.300 2.300 4.700-4.700'] },
-  { id: 'invoices', box: [199, 224, 122, 42], cell: [4, 5], low: true, en: ['Invoices', 'Logs payments'], es: ['Facturas', 'Registra pagos'], d: ['M6 3h12v18l-3-2-3 2-3-2-3 2z', 'M9 8h6M9 12h6'] },
+// Everything is laid out on a 335 x 486 sheet and scaled to the space it gets
+const SHEET = [335, 486], SLAB = 137, UNIT = 45, PANEL = [14, 267, 307, 151], BAR = [14, 426, 307, 50], ROW = 34, ROW0 = 34, ROWGAP = 37.5;
+const GREEN = '92,214,140', AMBER = '246,184,104', BLUE = '126,172,255';
+// Row: title, detail, amount, first status, last status, counted
+const JOBS = [
+  { id: 'quotes', box: [14, 10, 148, 50], cell: [1, 2], d: ['M7 3h7l4 4v14H7z', 'M10 12h5M10 16h5M13.500 3.500V8H18'],
+    en: { name: 'Open quotes', sub: 'Wins them back', head: 'Quotes nobody answered', sum: 'won back', rows: [['Kitchen remodel', 'No reply for 9 days', 7800, 'Follow-up sent', 'Won', 1], ['Panel upgrade', 'No reply for 6 days', 2400, 'Needs your OK', 'Follow-up sent'], ['Deck repair', 'No reply for 5 days', 1900, 'Needs your OK', 'Follow-up sent']] },
+    es: { name: 'Presupuestos', sub: 'Los recupera', head: 'Presupuestos sin respuesta', sum: 'ganados', rows: [['Remodelación de cocina', '9 días sin respuesta', 7800, 'Mensaje enviado', 'Ganado', 1], ['Panel eléctrico', '6 días sin respuesta', 2400, 'Espera su OK', 'Mensaje enviado'], ['Reparación de terraza', '5 días sin respuesta', 1900, 'Espera su OK', 'Mensaje enviado']] } },
+  { id: 'unbilled', box: [14, 211, 98, 46], cell: [1, 1], low: true, d: ['M6 3h12v18l-3-2-3 2-3-2-3 2z', 'M9 8h6M9 12h6'],
+    en: { name: ['Unbilled', 'work'], head: 'Work you never billed', sum: 'billed', rows: [['Extra kitchen tile', 'Homeowner said yes', 640, 'Never billed', 'Billed', 1], ['Deck railing', 'Signed on Tuesday', 1150, 'Never billed', 'Billed', 1], ['Pendant lights', 'Added by the crew', 420, 'Never billed', 'Billed', 1]] },
+    es: { name: ['Trabajo', 'sin cobrar'], head: 'Trabajo que no cobró', sum: 'facturados', rows: [['Azulejo adicional', 'El cliente dijo que sí', 640, 'Sin facturar', 'Facturado', 1], ['Baranda de terraza', 'Firmado el martes', 1150, 'Sin facturar', 'Facturado', 1], ['Lámparas colgantes', 'Agregado en la obra', 420, 'Sin facturar', 'Facturado', 1]] } },
+  { id: 'late', box: [118.5, 211, 98, 46], cell: [3, 3], low: true, d: ['M12 4a8.500 8.500 0 1 0 0 17a8.500 8.500 0 0 0 0-17z', 'M12 8v5l3.500 2'],
+    en: { name: ['Late', 'payments'], head: 'Invoices past due', sum: 'collected', rows: [['Invoice 1042', '18 days late', 3150, 'Reminder sent', 'Paid', 1], ['Invoice 1038', '12 days late', 1480, 'Reminder sent', 'Paid', 1], ['Invoice 1051', '4 days late', 960, 'Needs your OK', 'Reminder sent']] },
+    es: { name: ['Pagos', 'atrasados'], head: 'Facturas vencidas', sum: 'cobrados', rows: [['Factura 1042', '18 días de atraso', 3150, 'Aviso enviado', 'Pagada', 1], ['Factura 1038', '12 días de atraso', 1480, 'Aviso enviado', 'Pagada', 1], ['Factura 1051', '4 días de atraso', 960, 'Espera su OK', 'Aviso enviado']] } },
+  { id: 'past', box: [223, 211, 98, 46], cell: [5, 4], low: true, d: ['M4.500 12a7.500 7.500 0 1 1 2.400 5.500', 'M4 19.500v-4.500h4.500', 'M12 8.200v4.200l2.800 1.600'],
+    en: { name: ['Past', 'customers'], head: 'Customers worth a call', sum: 'booked', rows: [['James C., bathroom', 'Wants a second one', 5400, 'Message sent', 'Booked', 1], ['Ana R., new roof', 'Yearly check is due', 350, 'Message sent', 'Booked', 1], ['Luis M., fence', '2 years since the last job', 900, 'Needs your OK', 'Message sent']] },
+    es: { name: ['Clientes', 'anteriores'], head: 'Clientes para llamar', sum: 'agendados', rows: [['James C., baño', 'Quiere un segundo baño', 5400, 'Mensaje enviado', 'Agendado', 1], ['Ana R., techo nuevo', 'Le toca revisión anual', 350, 'Mensaje enviado', 'Agendado', 1], ['Luis M., cerca', '2 años sin trabajo', 900, 'Espera su OK', 'Mensaje enviado']] } },
+  { id: 'fresh', box: [173, 10, 148, 50], cell: [3, 4], d: ['M10.500 4a6.500 6.500 0 1 0 0 13a6.500 6.500 0 0 0 0-13z', 'M15.500 15.500L20.500 20.500', 'M10.500 7.800v5.400M7.800 10.500h5.400'],
+    en: { name: 'New customers', sub: 'Finds good fits', head: 'New work near you', note: '3 good fits', rows: [['Dental office', 'Remodeling its lobby', 0, 'Checking', 'Strong fit'], ['Café opening in March', 'Needs a build-out', 0, 'Checking', 'Strong fit'], ['Property manager', 'Asking for bids', 0, 'Checking', 'Good fit']] },
+    es: { name: 'Clientes nuevos', sub: 'Encuentra los ideales', head: 'Trabajo nuevo cerca', note: '3 buenas opciones', rows: [['Consultorio dental', 'Remodela su recepción', 0, 'Revisando', 'Ideal'], ['Café, abre en marzo', 'Necesita construcción', 0, 'Revisando', 'Ideal'], ['Administrador de edificios', 'Pide presupuestos', 0, 'Revisando', 'Buena opción']] } },
 ];
-const BLUE = '110,160,255', TEAL = '72,214,190', PINK = '244,132,176', GOLD = '244,190,110', LIME = '126,214,120';
-const NEWS = [
-  { n: 0, who: 'Maria Lopez', c: '#b8623c', tint: BLUE, en: ['Asked for a quote', 'New lead'], es: ['Pidió una cotización', 'Nuevo'] },
-  { n: 1, who: 'Priya Shah', c: '#7a5cc4', tint: PINK, en: ['Answered your estimate', 'Reply'], es: ['Contestó su presupuesto', 'Respuesta'] },
-  { n: 2, who: 'James Carter', c: '#2f7f86', tint: TEAL, en: ['Tuesday, 10:00 AM', 'Booked'], es: ['Martes, 10:00 a. m.', 'Cita'] },
-  { n: 3, who: 'Rosa Medina', c: '#4d7a3a', tint: LIME, en: ['Invoice 1042, $480', 'Paid'], es: ['Factura 1042, $480', 'Pagado'] },
-  { n: 0, who: 'Dan Kim', c: '#3f68b5', tint: BLUE, en: ['Wants a call on Friday', 'New lead'], es: ['Quiere una llamada', 'Nuevo'] },
-  { n: 1, who: 'Lena Ortiz', c: '#a8456f', tint: GOLD, en: ['Sent the signed contract', 'Signed'], es: ['Envió el contrato', 'Firmado'] },
+const ASK = {
+  en: { head: 'Ask your business anything', q: 'Where am I losing money?', a: ['3 approved extras were never billed.', '$2,210 is now on their invoices.', '1 payment is still open: $960.'] },
+  es: { head: 'Pregúntele a su negocio', q: '¿Dónde pierdo dinero?', a: ['3 extras aprobados no se cobraron.', '$2,210 ya están en sus facturas.', 'Falta 1 pago por cobrar: $960.'] },
+};
+const FOUND = { en: ['Money found this month', 'Illustrative example'], es: ['Dinero encontrado este mes', 'Ejemplo ilustrativo'] };
+const TOOLS = [
+  { id: 'gmail', at: [13, 84], cell: [0, 1] }, { id: 'outlook', at: [290, 84], cell: [4, 5] }, { id: 'drive', at: [13, 130], cell: [0, 4] },
+  { id: 'calendar', at: [290, 130], cell: [2, 5], d: ['M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z', 'M4 10h16M8 3v4M16 3v4', 'M8.500 14.500l2.300 2.300 4.700-4.700'] },
 ];
-const WORDS = { en: ['Your database', 'Example data'], es: ['Su base de datos', 'Datos de ejemplo'] };
-// One delivery, in seconds: the app lights up, sends, the database takes it, the record appears
-const SEND = 0.3, HIT = 1.1, OUT = 1.2, LAND = 1.6, NEXT = 2.25;
+// One job, in seconds: the database sends, the card lights, its panel opens, each record is finished
+const SENT = 0.55, OPEN = 0.5, FLIP = 1.55, STEP_ROW = 0.28, DONE = 2.35, NEXT = 3.7, ASKING = 4.6;
+const money = (v) => '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+$)/g, ',');
 
 export function createScene({ Path2D, makeCanvas, icons = {} }) {
   let seed = 11;
@@ -42,8 +56,10 @@ export function createScene({ Path2D, makeCanvas, icons = {} }) {
       delay: 0.05 + (LAYERS - 1 - l) * 0.3 + Math.hypot(x, z) * 0.2 + rnd() * 0.4, pale: l === 0 && PALE.includes(i + ',' + j), tone: 1 + (rnd() - 0.5) * 0.1, rows: l === 0 && rnd() > 0.45, len: 0.4 + rnd() * 0.4 });
   }
   for (let k = 0; k < 90; k++) dust.push([rnd() * 6.283, 0.5 + rnd() * 2.6, rnd(), rnd(), rnd()]);
-  const nodes = NODES.map((a, k) => ({ ...a, k, paths: (a.d || []).map((d) => new Path2D(d)), to: a.cell, end: null, on: 0, done: 0 }));
-  const rows = []; let job = null, turn = 0, start = 2.1;
+  const pens = (a) => (a.d || []).map((d) => new Path2D(d));
+  const nodes = JOBS.map((a, k) => ({ ...a, k, paths: pens(a), to: a.cell, end: null, on: 0, done: 0, gain: a.en.rows.reduce((v, r) => v + (r[5] ? r[2] : 0), 0) }));
+  const tools = TOOLS.map((a, k) => ({ ...a, k, paths: pens(a), to: a.cell, end: null, on: 0, done: 0 }));
+  let phase = -1, pt = 0, total = 0, shownTotal = 0, bump = 0, was = -1; // phase 0 to 4 is a job, 5 is the question
 
   const glow = makeCanvas(256, 256); {
     const g = glow.getContext('2d'), r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
@@ -76,21 +92,16 @@ export function createScene({ Path2D, makeCanvas, icons = {} }) {
     bobY = Math.sin(s.time * 0.8) * 0.035;
     for (let i = waves.length - 1; i >= 0; i--) if (s.time - waves[i].t > 2.6) waves.splice(i, 1);
     if (T > 1.95 && !s.boom) { s.boom = true; waves.push({ x: 0, z: 0, t: s.time, power: 1.7 }); }
-    // One app at a time, so the eye can follow each delivery
-    if (!job && T > start) { const news = NEWS[turn % NEWS.length], a = nodes[news.n]; job = { news, a, t: 0, hit: false, landed: false }; turn++; if (!a.low) a.to = [clamp(a.cell[0] + (turn % 3) - 1, 0, N - 1), a.cell[1]]; }
-    if (job) {
-      job.t += dt; const { a, t } = job;
-      if (t >= HIT && !job.hit) { job.hit = true; const x = (a.to[0] - (N - 1) / 2) * STEP, z = (a.to[1] - (N - 1) / 2) * STEP; if (!a.low) lit.set(a.to[0] * N + a.to[1], s.time); waves.push({ x, z, t: s.time, power: a.low ? 0.65 : 1 }); }
-      if (t >= LAND && !job.landed) { job.landed = true; rows.unshift({ ...job.news, born: s.time, y: -1 }); if (rows.length > 4) rows.pop(); }
-      if (t >= (turn < 4 ? 1.7 : NEXT)) { job = null; start = T; }
-    }
-    rows.forEach((r, i) => { r.y += (i - r.y) * (1 - Math.exp(-dt * 9)); });
+    // One job at a time, so the eye can follow each one from start to result
+    const before = pt; pt += dt;
+    if (phase < 0 ? T > 2 : pt > (phase === 5 ? ASKING : NEXT)) { was = phase; phase = (phase + 1) % 6; pt = 0; if (phase === 0) total = 0; waves.push({ x: 0, z: 0, t: s.time, power: phase === 5 ? 1.5 : 0.8 }); if (phase < 5) lit.set(nodes[phase].to[0] * N + nodes[phase].to[1], s.time); }
+    else if (phase >= 0 && phase < 5) nodes[phase].en.rows.forEach((q, i) => { const at = FLIP + i * STEP_ROW; if (q[5] && before < at && pt >= at) { total += q[2]; bump = 1; } });
+    shownTotal += (total - shownTotal) * (1 - Math.exp(-dt * 7)); if (Math.abs(total - shownTotal) < 1) shownTotal = total; bump *= Math.exp(-dt * 2.4);
     for (const a of nodes) {
-      const mine = job && job.a === a, on = mine && job.t < HIT ? 1 : 0;
-      a.on += (on - a.on) * (1 - Math.exp(-dt * (on ? 14 : 6)));
-      if (mine && job.hit) a.doneAt = a.doneAt ?? s.time;
-      if (a.doneAt !== undefined && s.time - a.doneAt > 1.9) a.doneAt = undefined;
-      const want = a.doneAt !== undefined ? 1 : 0; a.done += (want - a.done) * (1 - Math.exp(-dt * (want ? 12 : 6)));
+      const mine = phase === a.k, on = mine && pt > SENT * 0.8 && pt < DONE ? 1 : 0, done = mine && pt >= DONE ? 1 : 0;
+      a.on += (on - a.on) * (1 - Math.exp(-dt * (on ? 14 : 6))); a.done += (done - a.done) * (1 - Math.exp(-dt * (done ? 12 : 6)));
+    }
+    for (const a of [...nodes, ...tools]) {
       const e = [(a.to[0] - (N - 1) / 2) * STEP, a.low ? -GAP - HIGH : GAP + HIGH, (a.to[1] - (N - 1) / 2) * STEP];
       if (!a.end) a.end = e; else for (let q = 0; q < 3; q++) a.end[q] += (e[q] - a.end[q]) * (1 - Math.exp(-dt * 8));
     }
@@ -193,48 +204,89 @@ export function createScene({ Path2D, makeCanvas, icons = {} }) {
     }
   }
 
-  function wire(g, a) {
+  function wire(g, a) { // database to job
     const grow = smooth((T - 1.5 - a.k * 0.1) / 0.8); if (grow <= 0 || !a.end) return;
-    const [x, y, w, h] = a.box, side = a.low ? (x < 160 ? 0.72 : 0.28) : 0.5, p0 = sheet(x + w * side, a.low ? y : y + h), e = turned(...a.end), p1 = [p0[0], a.low ? p0[1] - 22 * u : p0[1] + 26 * u];
-    const B = (t) => { const i = 1 - t; return [i * i * p0[0] + 2 * i * t * p1[0] + t * t * e[0], i * i * p0[1] + 2 * i * t * p1[1] + t * t * e[1]]; };
-    track(g, B, grow, a, job && job.a === a ? (job.t - SEND) / (HIT - SEND) : -1);
+    const [x, y, w, h] = a.box, p0 = sheet(x + w / 2, a.low ? y : y + h), e = turned(...a.end), p1 = [p0[0], a.low ? p0[1] - 20 * u : p0[1] + 22 * u];
+    const B = (t) => { const i = 1 - t; return [t * t * p0[0] + 2 * i * t * p1[0] + i * i * e[0], t * t * p0[1] + 2 * i * t * p1[1] + i * i * e[1]]; };
+    track(g, B, grow, a, phase === a.k ? pt / SENT : -1);
+  }
+  function feed(g, a) { // the owner's software to the database
+    const grow = smooth((T - 1.2 - a.k * 0.1) / 0.7); if (grow <= 0 || !a.end) return;
+    const left = a.at[0] < 160, p0 = sheet(a.at[0] + (left ? 32 : 0), a.at[1] + 16), e = turned(left ? -1.35 * cy + 0 : 1.35 * cy, GAP * 0.4, left ? -1.35 * sy : 1.35 * sy), q = [e[0], e[1] + (a.at[1] < 110 ? -10 : 12) * u];
+    const p1 = [(p0[0] + q[0]) / 2, p0[1]], B = (t) => { const i = 1 - t; return [i * i * p0[0] + 2 * i * t * p1[0] + t * t * q[0], i * i * p0[1] + 2 * i * t * p1[1] + t * t * q[1]]; };
+    track(g, B, grow, a, ((s.time * 0.55 + a.k * 0.27) % 1) * 1.6 - 0.2);
+  }
+  function tool(g, a) {
+    const inn = clamp((T - 0.8 - a.k * 0.1) / 0.6); if (inn <= 0) return; const c = sheet(a.at[0] + 16, a.at[1] + 16 + Math.sin(s.time * 0.9 + a.k * 2) * 1.2), k = outBack(inn) * u;
+    g.save(); g.globalAlpha = clamp(inn * 2); g.translate(c[0], c[1]); g.scale(k, k); box(g, -18, -18, 36, 36, 11); g.fillStyle = 'rgba(255,214,184,.14)'; g.fill(); icon(g, a, -15, -15, 30); g.restore();
   }
 
   function node(g, a) {
-    const inn = clamp((T - 0.9 - a.k * 0.13) / 0.7); if (inn <= 0) return;
-    const [x, y, w, h] = a.box, k = outBack(inn), big = !a.low, words = a[s.lang] || a.en, q = big ? 32 : 26, c = sheet(x + w / 2, y + h / 2);
-    g.save(); g.globalAlpha = clamp(inn * 2); g.translate(c[0] + s.px * 2.5 * u, c[1] + Math.sin(s.time * 0.9 + a.k * 1.7) * 1.3 * u - s.py * 1.5 * u); g.scale(u * k * (1 + a.on * 0.03), u * k * (1 + a.on * 0.03)); g.translate(-w / 2, -h / 2);
+    const inn = clamp((T - 0.9 - a.k * 0.11) / 0.7); if (inn <= 0) return;
+    const [x, y, w, h] = a.box, k = outBack(inn), big = !a.low, words = a[s.lang] || a.en, q = big ? 32 : 25, c = sheet(x + w / 2, y + h / 2);
+    g.save(); g.globalAlpha = clamp(inn * 2); g.translate(c[0] + s.px * 2 * u, c[1] + Math.sin(s.time * 0.9 + a.k * 1.7) * 1.1 * u); g.scale(u * k * (1 + a.on * 0.03), u * k * (1 + a.on * 0.03)); g.translate(-w / 2, -h / 2);
     if (a.on > 0.02) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = a.on * (0.75 + 0.25 * Math.sin(s.time * 9)); g.drawImage(glow, -w * 0.3, -h * 0.85, w * 1.6, h * 2.7); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
     box(g, 0, 0, w, h, 12); const f = g.createLinearGradient(0, 0, w * 0.6, h * 1.4); f.addColorStop(0, '#3a3344'); f.addColorStop(1, '#211d29'); g.fillStyle = f; g.fill();
     if (a.on > 0.02) { g.fillStyle = `rgba(240,140,84,${a.on * 0.2})`; g.fill(); } if (a.done > 0.02) { g.fillStyle = `rgba(63,199,127,${a.done * 0.13})`; g.fill(); }
     g.lineWidth = 1.1; g.strokeStyle = 'rgba(255,214,184,.26)'; g.stroke();
     if (a.on > 0.02) { g.lineWidth = 2; g.strokeStyle = `rgba(255,140,84,${a.on})`; g.stroke(); } if (a.done > 0.02) { g.lineWidth = 1.7; g.strokeStyle = `rgba(63,199,127,${a.done * 0.9})`; g.stroke(); }
-    const m = (h - q) / 2; icon(g, a, m, m, q); const tx = m * 2 + q - 1, room = w - tx - 7;
-    say(g, words[0], tx, h / 2 - (big ? 2 : 1.500), big ? 15 : 13, 600, '#fbf5f0', room); say(g, words[1], tx, h / 2 + (big ? 13 : 11.500), big ? 11.5 : 10.5, 400, '#bdb2b8', room);
+    const m = big ? (h - q) / 2 : 8; icon(g, a, m, (h - q) / 2, q); const tx = m * 2 + q - 1, room = w - tx - 6;
+    if (big) { say(g, words.name, tx, h / 2 - 2, 14.5, 600, '#fbf5f0', room); say(g, words.sub, tx, h / 2 + 13, 11.5, 400, '#c3b7bd', room); }
+    else { say(g, words.name[0], tx, h / 2 - 1.5, 12, 600, '#fbf5f0', room); say(g, words.name[1], tx, h / 2 + 12, 12, 600, '#fbf5f0', room); }
     tick(g, w - 3, 3, 8, a.done); g.restore();
+  }
+
+  function plate(g, w, h, hotness) { box(g, 0, 0, w, h, 13); const f = g.createLinearGradient(0, 0, 0, h); f.addColorStop(0, '#2b2733'); f.addColorStop(1, '#1b1821'); g.fillStyle = f; g.fill(); g.lineWidth = 1.2; g.strokeStyle = `rgba(255,${Math.round(214 - hotness * 60)},${Math.round(184 - hotness * 80)},${0.24 + hotness * 0.6})`; g.stroke(); }
+  const right = (g, t, x, y, size, weight, fill, max) => { g.font = `${weight} ${size}px Outfit, system-ui, sans-serif`; const w = Math.min(g.measureText(t).width, max || 1e9); say(g, t, x - w, y, size, weight, fill, max); return w; };
+
+  function pages(g, p, t, w, alpha) { // what is open in the panel: a job's records, or the question
+    g.save(); g.globalAlpha = alpha;
+    if (p === 5) {
+      const a = ASK[s.lang] || ASK.en; say(g, a.head, 12, 22, 14, 600, '#fbf5f0', w - 24);
+      const typed = a.q.slice(0, Math.floor(clamp((t - 0.35) / 1.1) * a.q.length + 0.001)), blink = t < 1.6 && Math.sin(s.time * 11) > 0;
+      box(g, 8, ROW0, w - 16, 34, 10); g.fillStyle = '#15121a'; g.fill(); g.strokeStyle = `rgba(255,150,96,${0.45 + 0.4 * clamp(1.8 - t)})`; g.lineWidth = 1.3; g.stroke();
+      const tw = typed ? say(g, typed, 20, ROW0 + 21.5, 13.5, 500, '#fff6ee', w - 70) : 0; if (blink) { g.fillStyle = '#ffab7a'; g.fillRect(21.5 + tw, ROW0 + 10, 1.6, 14); }
+      g.beginPath(); g.arc(w - 26, ROW0 + 17, 10.5, 0, 6.284); g.fillStyle = '#e6a377'; g.fill(); g.strokeStyle = '#1b1218'; g.lineWidth = 1.8; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(w - 26, ROW0 + 22); g.lineTo(w - 26, ROW0 + 12.500); g.moveTo(w - 30, ROW0 + 16.5); g.lineTo(w - 26, ROW0 + 12.500); g.lineTo(w - 22, ROW0 + 16.5); g.stroke();
+      a.a.forEach((l, i) => { const k = smooth((t - 1.75 - i * 0.3) / 0.35); if (k <= 0) return; g.globalAlpha = alpha * k; const y = ROW0 + 53 + i * 22 + (1 - k) * 6; g.beginPath(); g.arc(18, y - 4, 3.2, 0, 6.284); g.fillStyle = `rgb(${i === 2 ? AMBER : i ? GREEN : '255,150,96'})`; g.fill(); say(g, l, 28, y, 13, i ? 500 : 600, '#fbf5f0', w - 42); });
+      g.restore(); return;
+    }
+    const a = nodes[p], words = a[s.lang] || a.en, got = words.rows.reduce((v, q, i) => v + (q[5] && t > FLIP + i * STEP_ROW ? q[2] : 0), 0);
+    let used = 0; const seen = smooth((t - FLIP - 0.1) / 0.3);
+    if (seen > 0) { g.globalAlpha = alpha * seen; used = right(g, a.gain ? `${money(got)} ${words.sum}` : words.note, w - 12, 21.5, 13, 600, `rgb(${GREEN})`); g.globalAlpha = alpha; }
+    say(g, words.head, 12, 21.5, 14, 600, '#fbf5f0', w - 24 - (used ? used + 8 : 0));
+    words.rows.forEach((q, i) => {
+      const k = smooth((t - 0.12 - i * 0.13) / 0.35); if (k <= 0) return; const y = ROW0 + i * ROWGAP + (1 - k) * 12, at = FLIP + i * STEP_ROW, ok = smooth((t - at) / 0.22), near = t > at ? Math.exp(-(t - at) * 2.2) : 0, win = q[5] || !q[2];
+      g.globalAlpha = alpha * k; box(g, 8, y, w - 16, ROW, 9); g.fillStyle = '#35303d'; g.fill();
+      if (near > 0.02) { g.fillStyle = win ? `rgba(63,199,127,${near * 0.3})` : `rgba(126,172,255,${near * 0.25})`; g.fill(); }
+      const st = ok < 0.5 ? q[3] : q[4], tint = ok < 0.5 ? AMBER : win ? GREEN : BLUE, pop = 1 + near * 0.08;
+      // status mark: open circle while waiting, filled check when finished
+      g.lineWidth = 1.6; g.strokeStyle = `rgb(${tint})`; g.beginPath(); g.arc(24, y + ROW / 2, 7.5 * pop, 0, 6.284); if (ok > 0.5) { g.fillStyle = `rgb(${tint})`; g.fill(); g.strokeStyle = '#122018'; g.lineWidth = 2; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(20.7, y + ROW / 2 + 0.3); g.lineTo(23.2, y + ROW / 2 + 2.8); g.lineTo(27.5, y + ROW / 2 - 2.6); } g.stroke();
+      let rw;
+      if (q[2]) { rw = right(g, money(q[2]), w - 18, y + 15, 13, 600, '#fff6ee'); rw = Math.max(rw, right(g, st, w - 18, y + 27.5, 10.8, 600, `rgb(${tint})`)); }
+      else { g.font = '600 11px Outfit, system-ui, sans-serif'; rw = g.measureText(st).width + 16; box(g, w - 15 - rw, y + 8, rw, 18, 9); g.fillStyle = `rgba(${tint},.17)`; g.fill(); say(g, st, w - 7 - rw, y + 20.8, 11, 600, `rgb(${tint})`); }
+      const room = w - 18 - rw - 8 - 40; say(g, q[0], 40, y + 15, 12.8, 600, '#fbf5f0', room); say(g, q[1], 40, y + 27.5, 10.8, 400, '#c3b7bd', room);
+    });
+    g.restore();
   }
 
   function panel(g) {
     const inn = smooth((T - 1.1) / 0.8); if (inn <= 0) return;
-    const [x, y, w, h] = PANEL, o = sheet(x, y + (1 - inn) * 22), words = WORDS[s.lang] || WORDS.en, fresh = rows[0] ? Math.exp(-(s.time - rows[0].born) * 2.2) : 0;
-    g.save(); g.globalAlpha = inn; g.translate(o[0], o[1]); g.scale(u, u);
-    box(g, 0, 0, w, h, 13); const f = g.createLinearGradient(0, 0, 0, h); f.addColorStop(0, '#2b2733'); f.addColorStop(1, '#1b1821'); g.fillStyle = f; g.fill(); g.lineWidth = 1.1; g.strokeStyle = `rgba(255,${Math.round(214 - fresh * 50)},${Math.round(184 - fresh * 70)},${0.24 + fresh * 0.55})`; g.stroke();
-    // header: a small stack, the name and a live dot
-    g.strokeStyle = '#eda678'; g.lineWidth = 1.5; g.lineJoin = 'round'; g.beginPath(); for (const v of [0, 4, 8]) { if (!v) { g.moveTo(12, 13.5); g.lineTo(19, 10); g.lineTo(26, 13.5); g.lineTo(19, 17); g.closePath(); } else { g.moveTo(12, 13.5 + v); g.lineTo(19, 17 + v); g.lineTo(26, 13.5 + v); } } g.stroke();
-    say(g, words[0], 33, 21.5, 14, 600, '#fbf5f0'); g.textAlign = 'right'; say(g, words[1], w - 12, 21, 10.5, 400, '#b3a8ae'); g.textAlign = 'left'; const ew = g.measureText(words[1]).width;
-    g.beginPath(); g.arc(w - 19 - ew, 17.4, 2.7, 0, 6.284); g.fillStyle = `rgba(63,199,127,${0.6 + 0.4 * Math.sin(s.time * 3.4)})`; g.fill();
-    g.save(); g.beginPath(); g.rect(0, ROW0 - 4, w, h - ROW0 - 1); g.clip();
-    for (let i = 0; i < 3; i++) { const a = clamp(1 - (rows.length - i)); if (a <= 0) continue; const ry = ROW0 + i * ROWGAP; box(g, 8, ry, w - 16, ROW, 9); g.fillStyle = 'rgba(255,255,255,.035)'; g.fill(); g.fillStyle = 'rgba(255,255,255,.06)'; g.beginPath(); g.arc(26, ry + ROW / 2, 11, 0, 6.284); g.fill(); box(g, 45, ry + 9, 84, 6, 3); g.fill(); box(g, 45, ry + 20, 58, 5, 2.5); g.fill(); }
-    for (let i = rows.length - 1; i >= 0; i--) {
-      const r = rows[i], age = s.time - r.born, ry = ROW0 + r.y * ROWGAP, lang = r[s.lang] || r.en, near = Math.exp(-age * 1.7); g.globalAlpha = inn * clamp(age * 4) * clamp(3 - r.y);
-      if (g.globalAlpha <= 0.01) continue;
-      box(g, 8, ry, w - 16, ROW, 9); g.fillStyle = '#35303d'; g.fill(); if (near > 0.02) { g.fillStyle = `rgba(240,150,96,${near * 0.3})`; g.fill(); g.strokeStyle = `rgba(255,170,116,${near})`; g.lineWidth = 1.3; g.stroke(); }
-      g.beginPath(); g.arc(26, ry + ROW / 2, 11.5, 0, 6.284); g.fillStyle = r.c; g.fill(); g.textAlign = 'center'; say(g, r.who.split(' ').map((q) => q[0]).join(''), 25, ry + ROW / 2 + 2.6, 9.5, 600, '#fff'); g.textAlign = 'left'; icon(g, nodes[r.n], 30.5, ry + 19, 12.5);
-      g.font = '600 10.5px Outfit, system-ui, sans-serif'; const tw = g.measureText(lang[1]).width + 16, tx = w - 15 - tw;
-      box(g, tx, ry + 8, tw, 18, 9); g.fillStyle = `rgba(${r.tint},.17)`; g.fill(); say(g, lang[1], tx + 8, ry + 20.7, 10.5, 600, `rgb(${r.tint})`);
-      say(g, r.who, 48, ry + 15, 12.5, 600, '#fbf5f0', tx - 54); say(g, lang[0], 48, ry + 27.5, 10.8, 400, '#bdb2b8', tx - 54);
-    }
+    const [x, y, w, h] = PANEL, o = sheet(x, y + (1 - inn) * 22), t = pt - OPEN, hotness = phase >= 0 && t > 0 ? Math.exp(-t * 1.6) : 0;
+    g.save(); g.globalAlpha = inn; g.translate(o[0], o[1]); g.scale(u, u); plate(g, w, h, hotness);
+    g.save(); g.beginPath(); g.rect(1, 1, w - 2, h - 2); g.clip();
+    if (phase < 0 || (was < 0 && t < 0)) { g.fillStyle = 'rgba(255,255,255,.06)'; box(g, 12, 12, 120, 9, 4.5); g.fill(); for (let i = 0; i < 3; i++) { box(g, 8, ROW0 + i * ROWGAP, w - 16, ROW, 9); g.fill(); } }
+    else if (t < 0) pages(g, was, 9, w, inn * (1 - smooth((pt - OPEN + 0.22) / 0.2)));
+    else pages(g, phase, t, w, inn);
     g.restore(); g.restore();
+  }
+
+  function bar(g) { // the payoff: money found, adding up
+    const inn = smooth((T - 1.3) / 0.8); if (inn <= 0) return; const [x, y, w, h] = BAR, o = sheet(x, y + (1 - inn) * 22), words = FOUND[s.lang] || FOUND.en;
+    g.save(); g.globalAlpha = inn; g.translate(o[0], o[1]); g.scale(u, u);
+    if (bump > 0.02) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = bump * 0.8; g.drawImage(glow, w * 0.45, -h * 0.9, w * 0.75, h * 2.8); g.globalAlpha = inn; g.globalCompositeOperation = 'source-over'; }
+    box(g, 0, 0, w, h, 13); const f = g.createLinearGradient(0, 0, w, h); f.addColorStop(0, '#f4c9a4'); f.addColorStop(1, '#d58a5e'); g.fillStyle = f; g.fill(); if (bump > 0.02) { g.fillStyle = `rgba(255,248,238,${bump * 0.45})`; g.fill(); }
+    say(g, words[0], 14, 22, 13.5, 600, '#1a1015', w - 130); say(g, words[1], 14, 37.5, 11, 500, '#4a2a1c');
+    const k = 1 + bump * 0.07; g.translate(w - 14, 34); g.scale(k, k); right(g, money(shownTotal), 0, 0, 27, 700, '#140d12'); g.restore();
   }
 
   let g0 = [1, 0, 0, 1, 0, 0];
@@ -250,9 +302,7 @@ export function createScene({ Path2D, makeCanvas, icons = {} }) {
     g.globalAlpha = 1; g.globalCompositeOperation = 'lighter';
     add(g, glow, mid[0], mid[1] + k * 0.15, k * 2.5, (0.55 + beat * 0.09) * built); add(g, glow, mid[0], mid[1], k * 1.8, 0.4 * built);
     for (const d of dust) { const y = ((d[2] * 5 + s.time * (0.1 + d[3] * 0.2)) % 5) - 2.5, o = Math.sin(((y + 2.5) / 5) * Math.PI) * (0.2 + d[4] * 0.6) * smooth(T / 1.4); const p = turned(Math.cos(d[0]) * d[1], y, Math.sin(d[0]) * d[1]); add(g, hot, p[0], p[1], p[3] * (0.02 + d[3] * 0.035), o); }
-    // database to panel
-    const out = smooth((T - 1.9) / 0.6), top = sheet(167.5, SLAB + 40), end = sheet(167.5, PANEL[1] - 2);
-    if (out > 0) { const sent = job ? (job.t - OUT) / (LAND - OUT) : -1; track(g, (t) => [end[0], top[1] + (end[1] - top[1]) * t], out, { k: 2, on: sent > 0 && sent < 1 ? 1 : 0, done: 0 }, sent); }
+    for (const a of tools) feed(g, a);
     for (const a of nodes) if (a.low) wire(g, a);
     g.globalCompositeOperation = 'source-over';
     for (const c of cells) { const t = clamp((T - c.delay) / 1.3), q = 1 - outExpo(t), x = c.x + (c.from[0] - c.x) * q, z = c.z + (c.from[2] - c.z) * q; c.order = (q > 0.02 ? 0 : -c.l * 100) + (-x * sy + z * cy) + (q > 0.02 ? c.y + 1 : 0); }
@@ -265,7 +315,7 @@ export function createScene({ Path2D, makeCanvas, icons = {} }) {
     g.globalCompositeOperation = 'lighter';
     for (const a of nodes) if (!a.low) wire(g, a);
     g.globalCompositeOperation = 'source-over';
-    panel(g); for (const a of nodes) node(g, a);
+    panel(g); bar(g); for (const a of tools) tool(g, a); for (const a of nodes) node(g, a);
   }
   return { state: s, step, draw };
 }

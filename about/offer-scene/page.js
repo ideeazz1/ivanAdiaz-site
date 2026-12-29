@@ -1,12 +1,13 @@
 import { createScene } from './scene.js';
 import gmail from './icons/gmail.svg';
 import outlook from './icons/outlook.svg';
+import drive from './icons/drive.svg';
 const box = document.querySelector('.offer-stage'), canvas = box && box.querySelector('canvas'), g = canvas && canvas.getContext && canvas.getContext('2d');
 if (g && window.Path2D) {
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches, icons = {}, makeCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
   const scene = createScene({ Path2D, makeCanvas, icons }), s = scene.state;
   // Each app's own icon file, turned into a picture once so every frame stays quick
-  for (const [name, svg] of Object.entries({ gmail, outlook })) { const img = new Image(); img.onload = () => { const k = 128 / Math.max(img.width, img.height), c = makeCanvas(Math.round(img.width * k), Math.round(img.height * k)); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); icons[name] = c; if (still) paint(); }; img.src = 'data:image/svg+xml,' + encodeURIComponent(svg); }
+  for (const [name, svg] of Object.entries({ gmail, outlook, drive })) { const img = new Image(); img.onload = () => { const k = 128 / Math.max(img.width, img.height), c = makeCanvas(Math.round(img.width * k), Math.round(img.height * k)); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); icons[name] = c; if (still) paint(); }; img.src = 'data:image/svg+xml,' + encodeURIComponent(svg); }
   let w = 0, h = 0, ratio = Math.min(devicePixelRatio || 1, 2), seen = false, raf = 0, last = 0, slow = 0, drag = null;
   const fit = () => { const W = canvas.clientWidth, H = canvas.clientHeight; if (!W || !H) return; w = W; h = H; canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio); };
   const paint = () => { if (!w) return; s.lang = document.documentElement.lang === 'es' ? 'es' : 'en'; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); scene.draw(g, w, h, ratio); };
@@ -23,7 +24,7 @@ if (g && window.Path2D) {
   };
   const wake = () => { if (!raf && !still) { last = 0; raf = requestAnimationFrame(loop); } };
   if (still) { // motion is off on this device: show one finished picture instead
-    s.shown = 0; for (let i = 0; i < 780; i++) scene.step(1 / 60);
+    s.shown = 0; for (let i = 0; i < 975; i++) scene.step(1 / 60);
     new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); document.fonts?.ready.then(() => paint());
   }
   fit(); new ResizeObserver(() => { fit(); if (w) paint(); }).observe(canvas);
