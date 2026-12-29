@@ -285,7 +285,7 @@ export function createScene({ Path2D, makeCanvas, icons = {} }) {
     g.save(); g.globalAlpha = inn; g.translate(o[0], o[1]); g.scale(u, u);
     if (bump > 0.02) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = bump * 0.8; g.drawImage(glow, w * 0.45, -h * 0.9, w * 0.75, h * 2.8); g.globalAlpha = inn; g.globalCompositeOperation = 'source-over'; }
     box(g, 0, 0, w, h, 13); const f = g.createLinearGradient(0, 0, w, h); f.addColorStop(0, '#f4c9a4'); f.addColorStop(1, '#d58a5e'); g.fillStyle = f; g.fill(); if (bump > 0.02) { g.fillStyle = `rgba(255,248,238,${bump * 0.45})`; g.fill(); }
-    say(g, words[0], 14, 22, 13.5, 600, '#1a1015', w - 130); say(g, words[1], 14, 37.5, 11, 500, '#4a2a1c');
+    say(g, words[0], 14, 22, 13.5, 600, '#1a1015', w - 148); say(g, words[1], 14, 37.5, 11, 500, '#4a2a1c');
     const k = 1 + bump * 0.07; g.translate(w - 14, 34); g.scale(k, k); right(g, money(shownTotal), 0, 0, 27, 700, '#140d12'); g.restore();
   }
 
